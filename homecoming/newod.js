@@ -51,10 +51,15 @@
     if(!allCats.length)return;index=Math.max(0,Math.min(Math.trunc(index)||0,allCats.length-1));curCatIndex=index;$('#menu-swipe-track').style.transform=`translateX(-${index*100}%)`;
     $$('.cat-btn').forEach((b,i)=>{b.classList.toggle('active',i===index);if(i===index)b.scrollIntoView({behavior:'instant',block:'nearest',inline:'center'});});refresh();window.scrollTo({top:Math.max(0,scrollY+$('.newod-menu-intro').getBoundingClientRect().bottom-$('.navbar').getBoundingClientRect().height),behavior:'instant'});
   };
+  const unlockedBodyOverflow=document.body.style.overflow==='hidden'?'':document.body.style.overflow;
   let lock=null;
   function syncLock(){
     const active=$('#detail-modal.visible,#preview-modal.visible,#upsell-modal.visible,#announce-popup.visible,.side-menu.active');
-    if(active&&!lock){lock={x:scrollX,y:scrollY,styles:{}};for(const key of ['position','top','left','right','width','overflow'])lock.styles[key]=document.body.style[key];Object.assign(document.body.style,{position:'fixed',top:-lock.y+'px',left:'0',right:'0',width:'100%',overflow:'hidden'});}
+    if(active&&!lock){lock={x:scrollX,y:scrollY,styles:{}};for(const key of ['position','top','left','right','width','overflow'])lock.styles[key]=document.body.style[key];
+      // The original announcement opens with overflow:hidden before this observer runs.
+      // Restore the unlocked baseline, not that already-locked transient value.
+      lock.styles.overflow=unlockedBodyOverflow;
+      Object.assign(document.body.style,{position:'fixed',top:-lock.y+'px',left:'0',right:'0',width:'100%',overflow:'hidden'});}
     else if(active&&lock)document.body.style.overflow='hidden';else if(!active&&lock){const saved=lock;lock=null;Object.assign(document.body.style,saved.styles);window.scrollTo({left:saved.x,top:$('#step-3.visible')?0:saved.y,behavior:'instant'});}
   }
   const oldSubmit=doFinalSubmit;doFinalSubmit=async function(...args){await oldSubmit(...args);if($('#step-3.visible')){syncLock();window.scrollTo({top:0,left:0,behavior:'instant'});}};
