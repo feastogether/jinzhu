@@ -79,5 +79,7 @@
   document.addEventListener('click',event=>{if(event.target.closest('[data-time],.lang-option'))schedule();});window.addEventListener('resize',schedule);document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if($('#announce-popup.visible'))closeAnnouncePopup();else if($('#detail-modal.visible'))closeDetail();else if($('#preview-modal.visible'))closePreview();});
   $('.announce-card-scroll')?.setAttribute('tabindex','0');const upsellHint=$('#upsell-modal-title')?.nextElementSibling;if(upsellHint)upsellHint.dataset.i18n='upsellHint';
   $('.preview-header').insertAdjacentHTML('beforeend','<p class="newod-receipt-sub" data-i18n="receiptSub"></p>');const label=document.createElement('label');label.htmlFor='order-note';label.className='newod-note-label';label.dataset.i18n='receiptNote';$('#order-note').before(label);
+  const notes=document.createElement('details'),notesTitle=document.createElement('summary');notes.className='newod-cart-notes';notesTitle.dataset.i18n='receiptNote';const note=$('#order-note');note.before(notes);notes.append(notesTitle,note);label.remove();
+  const roof=document.createElement('div');roof.className='newod-board-roof';roof.setAttribute('aria-hidden','true');roof.innerHTML='<span></span><i></i>';$('.announce-card').before(roof);
   applyLang();
 })();
