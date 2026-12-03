@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#064b43">
+  <meta name="description" content="推開家門，採一籃新鮮，親手煮一桌想念。真珠・回家的路，互動選菜故事。">
+  <title>真珠｜回家的路</title>
+  <link rel="icon" href="homecoming/assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="homecoming/cinema-assets/door-closed.webp">
+  <link rel="preload" as="image" href="homecoming/cinema-assets/door-open.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="homecoming/style.css">
+  <link rel="stylesheet" href="homecoming/cinema.css">
+  <script defer src="homecoming/lucide.min.js"></script>
+  <script defer src="homecoming/images.js"></script>
+  <script defer src="homecoming/cinema-menu.js"></script>
+  <script defer src="homecoming/three.min.js"></script>
+  <script defer src="homecoming/cinema.js"></script>
+  <script defer src="homecoming/cinema-app.js"></script>
+</head>
+<body class="cinema-page">
+  <header class="topbar">
+    <a class="brand" href="homecoming-cinema.html" aria-label="真珠回家的路首頁"><img src="homecoming/assets/logo.svg" alt="真珠 JIN-ZHU" width="128" height="48"></a>
+    <span class="header-note">時髦台菜，溫暖家味</span>
+    <div class="top-actions">
+      <button id="sound" class="icon-btn" aria-label="開啟用餐音效" aria-pressed="false" title="用餐音效"><i data-lucide="volume-x"></i></button>
+      <button id="restart" class="icon-btn" title="重新開始" aria-label="重新開始"><i data-lucide="rotate-ccw"></i></button>
+    </div>
+  </header>
+  <main id="experience" tabindex="-1"></main>
+  <footer class="bottom-bar"><span>JIN-ZHU · 回家的路</span><button id="credits" class="credits-button">場景影像說明 <i data-lucide="info"></i></button><a href="https://www.jinzhu.com.tw/zh-TW/menu/set_menu" target="_blank" rel="noopener noreferrer">官網套餐 <i data-lucide="arrow-up-right"></i></a></footer>
+  <dialog id="dish-dialog" aria-labelledby="dialog-title"></dialog>
+  <dialog id="restart-dialog" class="restart-dialog"><h2>再準備一桌？</h2><p>這次的選菜會重新開始。</p><div class="dialog-actions"><button class="text-btn" id="keep">保留這桌</button><button class="primary" id="reset">重新開始 <i data-lucide="arrow-right"></i></button></div></dialog>
+  <dialog id="credits-dialog" class="restart-dialog"><h2>關於這段回家的路</h2><p>故事場景使用 AI 生成的寫實影像，結合可操作門板、動態效果與合成音效；不是實拍影片，也不是實際門市影像。料理場景是情境示意，最終菜色照片及套餐架構參考真珠官網。</p><p>此頁只提供喜好搭配建議，不會建立訂單。食材喜好不代表過敏原或飲食禁忌排除。</p><button class="primary" id="credits-close">知道了</button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>請開啟 JavaScript，以體驗真珠互動選菜。</noscript>
+</body>
+</html>
