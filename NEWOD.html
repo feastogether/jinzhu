@@ -1933,7 +1933,7 @@ async function doFinalSubmit(){
         applyLang();
         updateConfirmStoreInfo();
         const qLink=document.querySelector('a[data-i18n="s3query"]');
-        if(qLink) qLink.href='newquery.html?phone='+encodeURIComponent(guest.phone||'');
+        if(qLink) qLink.href='newquery.html';
         window.scrollTo({top:0,behavior:'smooth'});
         // 在 LIFF 內：顯示完成頁後 3 秒自動關閉
         if(typeof liff!=='undefined'&&liff.isInClient()){
@@ -2052,6 +2052,6 @@ function closeAnnouncePopup(){
     setTimeout(()=>{ if(!stopped) doNudge(); }, 2800);
 })();
 </script>
-<script src="homecoming/newod-languages.js?v=3"></script><script src="homecoming/newod.js?v=4"></script>
+<script src="homecoming/newod-languages.js?v=3"></script><script src="homecoming/newod.js?v=5"></script>
 </body>
 </html>
