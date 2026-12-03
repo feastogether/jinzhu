@@ -42,6 +42,12 @@ window.JZ_NEWOD_LANGUAGES=(()=>{
   dictionary.set('請至少選一項',['Please choose at least one','1品以上お選びください','한 가지 이상 선택해 주세요']);
   const errors={zh:'菜單暫時無法載入，請重新整理或稍後再試。',en:'The menu could not be loaded. Please try again.',ja:'メニューを読み込めません。もう一度お試しください。',ko:'메뉴를 불러오지 못했습니다. 다시 시도해 주세요.'};
   for(const lang of ['zh','en','ja','ko'])ui[lang].menuError=errors[lang];
+  const identity={
+    zh:{queryNameLabel:'完整訂位姓名',queryPhoneLabel:'完整手機號碼',queryNamePlaceholder:'請輸入下單時的完整姓名',queryPhonePlaceholder:'例如 0912345678',queryHint:'姓名與完整手機號碼必須同時相符，才會顯示訂單。',queryEmpty:'請輸入下單時的完整姓名與手機號碼。',queryIdentityRequired:'請填寫完整姓名及有效的完整手機號碼。',queryNotFound:'姓名或手機不符，查無符合的訂單。',queryUnavailable:'安全查詢暫時無法使用，請聯繫門市確認訂單。'},
+    en:{queryNameLabel:'Full reservation name',queryPhoneLabel:'Full mobile number',queryNamePlaceholder:'Exact full name used for the order',queryPhonePlaceholder:'For example, 0912345678',queryHint:'Both the full name and full mobile number must match your order.',queryEmpty:'Enter the full name and mobile number used for your order.',queryIdentityRequired:'Enter your full name and a valid full mobile number.',queryNotFound:'The name or mobile number does not match an order.',queryUnavailable:'Secure lookup is temporarily unavailable. Please contact the restaurant.'},
+    ja:{queryNameLabel:'ご予約時のフルネーム',queryPhoneLabel:'携帯電話番号（全桁）',queryNamePlaceholder:'ご注文時のお名前を正確に入力',queryPhonePlaceholder:'例：0912345678',queryHint:'氏名と携帯電話番号の両方が一致した場合のみ、注文を表示します。',queryEmpty:'ご注文時のフルネームと携帯電話番号をご入力ください。',queryIdentityRequired:'フルネームと正しい携帯電話番号（全桁）をご入力ください。',queryNotFound:'氏名または電話番号が一致する注文がありません。',queryUnavailable:'安全な照会を一時的に利用できません。店舗へお問い合わせください。'},
+    ko:{queryNameLabel:'예약자 전체 이름',queryPhoneLabel:'전체 휴대전화 번호',queryNamePlaceholder:'주문 시 사용한 정확한 전체 이름',queryPhonePlaceholder:'예: 0912345678',queryHint:'전체 이름과 전체 휴대전화 번호가 모두 일치해야 주문이 표시됩니다.',queryEmpty:'주문 시 입력한 전체 이름과 휴대전화 번호를 입력해 주세요.',queryIdentityRequired:'전체 이름과 올바른 전체 휴대전화 번호를 입력해 주세요.',queryNotFound:'이름 또는 휴대전화 번호가 일치하는 주문이 없습니다.',queryUnavailable:'보안 조회를 일시적으로 사용할 수 없습니다. 매장에 문의해 주세요.'}
+  };for(const lang of ['zh','en','ja','ko'])Object.assign(ui[lang],identity[lang]);
   function translate(text,lang){
     if(lang==='zh'||!text)return text||'';
     const value=String(text).trim(),i=index[lang]??0,exact=dictionary.get(value);if(exact)return exact[i];
