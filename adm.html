@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#002e27">
+    <meta name="theme-color" content="#e6eee0">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>真珠手機後台</title>
     <link rel="icon" type="image/x-icon" href="https://www.jinzhu.com.tw/favicon.ico">
     <link rel="shortcut icon" href="https://www.jinzhu.com.tw/favicon.ico">
@@ -797,6 +797,8 @@
 })();
 
 </script>
+<link rel="stylesheet" href="homecoming/newod-backend.css?v=8">
+<script defer src="homecoming/admin-layout.js?v=8"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--mobile-top:calc(60px + env(safe-area-inset-top,0px));--mobile-bottom:calc(66px + env(safe-area-inset-bottom,0px));}
@@ -848,10 +850,12 @@ body.mobile-admin{font-size:13px;}
 .mobile-admin #sec-notices .in-search{height:32px;min-height:32px;padding:5px 8px;font-size:13px!important;max-width:100%;width:100%;}.mobile-admin #sec-notices .in-search:focus{font-size:16px!important;}.mobile-admin #sec-notices .in-icon{width:32px;height:32px;min-height:32px;padding:0;font-size:16px!important;}
 .mobile-admin .in-row{padding:15px 5px;gap:9px;}.mobile-admin .in-row-title{font-size:14px;line-height:1.6;}.mobile-admin .in-excerpt{font-size:12px;line-height:1.7;}.mobile-admin .in-meta{font-size:10px;gap:7px;margin-bottom:5px;}.mobile-admin .in-article h2{font-size:20px;}.mobile-admin .in-body{font-size:14px;line-height:1.9;}
 @media(max-width:350px){.mobile-admin main{padding:10px 9px 22px;}.mobile-admin .order-fields-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.mobile-admin .order-body{padding:10px;}.mobile-admin .order-field :is(input,select){padding:6px;font-size:12px!important;}.mobile-admin .mobile-order-name-wrap .order-name{font-size:13px;}.mobile-admin #sec-notices .in-filter button{padding:4px 6px;font-size:10px;}}
+/* Match the warm desktop skin without inheriting its narrow collapsed rail. */
+.home-admin.mobile-admin #sidebar,.home-admin.mobile-admin #sidebar.collapsed{width:min(300px,88vw)!important;height:100dvh!important}.home-admin.mobile-admin #sidebar+main{margin:0!important;width:100%!important;padding:10px 12px 24px!important}.home-admin.mobile-admin main>section:not(#sec-home){padding:0!important}.home-admin.mobile-admin #sec-home>div{padding:12px 4px!important}.home-admin.mobile-admin #sec-home h1{font-size:23px!important}.home-admin.mobile-admin .mobile-top{background:#e6eee0;color:#27543d;border-bottom:1px solid #c9d7c0;gap:10px}.home-admin.mobile-admin .mobile-top img{filter:none}.home-admin.mobile-admin .mobile-title-wrap h1{color:#28553c;font-weight:500}.home-admin.mobile-admin .mobile-store-name{color:#60795c}.home-admin.mobile-admin .mobile-bottom{background:#f9fbf4;border-color:#cdd9c3}.home-admin.mobile-admin .mobile-bottom button{color:#71816b;font-weight:500}.home-admin.mobile-admin .mobile-bottom button[aria-current=page]{background:#e3eddc;color:#2b5a3d}.home-admin.mobile-admin #sidebar .admin-store-label{display:block!important;color:#52724f!important}.home-admin.mobile-admin #sidebar .admin-store-switch:not(.hidden){display:block!important}.home-admin.mobile-admin #sidebar .nav-btn{font-size:13px!important}.home-admin.mobile-admin .order-body .order-section{padding:0}.home-admin.mobile-admin .mobile-order-header-compact{grid-template-columns:16px 7px minmax(0,1fr) auto 13px!important;gap:5px 7px;padding:12px!important}.home-admin.mobile-admin .mobile-order-header-compact>.order-badge{grid-column:4;grid-row:1}.home-admin.mobile-admin .mobile-order-header-compact>.order-amount{grid-column:4;grid-row:2;font-size:17px}.home-admin.mobile-admin .mobile-order-header-compact>.mobile-order-phone{grid-column:3;grid-row:2}.home-admin.mobile-admin .mobile-order-header-compact>.mobile-order-dates{grid-column:3/span 2;grid-row:3}.home-admin.mobile-admin .mobile-order-header-compact>svg{grid-column:5;grid-row:1/span 3}.home-admin.mobile-admin #orders-kpi{padding:8px 10px!important;gap:12px!important;margin-top:0!important;background:#f9fbf2}.home-admin.mobile-admin #orders-kpi .font-serif{font-family:'Noto Sans TC',sans-serif;font-size:17px;font-weight:500}.home-admin.mobile-admin #sec-categories .cat-drag-handle.mobile-sort-controls{display:flex;grid-column:1/-1;width:auto;justify-content:end;margin:0}.home-admin.mobile-admin #sec-categories .cat-drag-handle:not(.mobile-sort-controls){display:none}.home-admin.mobile-admin .category-panel table{min-width:0!important}.home-admin.mobile-admin .category-toolbar .btn{min-height:38px}.home-admin.mobile-admin .cat-name-input{font-size:16px!important}.home-admin.mobile-admin #sec-categories .category-toolbar label{font-size:11px}.home-admin.mobile-admin .category-toggle-label input{width:17px;height:17px}.home-admin.mobile-admin #sec-categories .cat-drag-row{padding:12px}.home-admin.mobile-admin .cat-name-input:disabled{opacity:.6}
 
 </style>
 </head>
-<body class="mobile-admin min-h-screen text-slate-700">
+<body class="home-admin mobile-admin min-h-screen text-slate-700">
 <header class="mobile-top"><img src="https://www.jinzhu.com.tw/images/Jinzhu_logo.svg" alt="真珠"><div class="mobile-title-wrap"><h1 id="mobile-page-title">文化首頁</h1><div id="mobile-store-name" class="mobile-store-name">目前門市：讀取中</div></div></header>
 <button type="button" id="mobile-drawer-mask" class="mobile-drawer-mask" aria-label="關閉功能選單" hidden></button>
 <nav class="mobile-bottom" aria-label="主要功能"><button type="button" data-mobile-tab="home" aria-current="page" onclick="mobileRoute('home')"><span aria-hidden="true">🌾</span><span>首頁</span></button><button type="button" data-mobile-tab="orders" onclick="mobileRoute('orders')"><span aria-hidden="true">📋</span><span>訂單</span></button><button type="button" data-mobile-tab="menu" onclick="mobileRoute('menu')"><span aria-hidden="true">🍱</span><span>菜單</span></button><button type="button" data-mobile-tab="notices" onclick="mobileRoute('notices')"><span aria-hidden="true">🔔</span><span>公告</span><span class="in-badge" data-internal-unread hidden></span></button><button type="button" id="mobile-more" data-mobile-tab="more" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">≡</span><span>更多</span></button></nav>
@@ -1047,7 +1051,7 @@ body.mobile-admin{font-size:13px;}
 <!-- 訂單監控 -->
 <section id="sec-orders" class="hidden space-y-4">
     <!-- 即時 KPI 橫條 -->
-    <div class="bg-white rounded-2xl border shadow-sm px-4 py-2.5 flex items-center gap-5">
+    <div id="orders-kpi" class="bg-white rounded-2xl border shadow-sm px-4 py-2.5 flex items-center gap-5" aria-live="polite">
         <div class="flex items-center gap-2">
             <span style="font-size:14px">📋</span>
             <span class="text-xs font-bold text-slate-400">今日訂位</span>
@@ -1220,13 +1224,15 @@ body.mobile-admin{font-size:13px;}
 
 <!-- 分類管理 -->
 <section id="sec-categories" class="hidden space-y-6">
-    <div class="bg-white p-6 rounded-2xl border shadow-sm">
-        <div class="flex gap-2 mb-6">
+    <div class="category-panel">
+        <div class="category-toolbar">
             <input id="new-cat" class="filter-input flex-1" placeholder="新分類名稱">
             <button onclick="addCat()" class="btn btn-primary">新增</button>
+            <label>前台狀態<select id="cat-front-filter" class="filter-select" onchange="renderCategoryTable()"><option value="all">全部</option><option value="shown">顯示</option><option value="hidden">隱藏</option></select></label>
+            <label>改單狀態<select id="cat-back-filter" class="filter-select" onchange="renderCategoryTable()"><option value="all">全部</option><option value="shown">顯示</option><option value="hidden">隱藏</option></select></label>
         </div>
         <div class="text-xs text-slate-400 font-bold mb-3 flex items-center gap-2">
-            <span>⠿</span><span>可拖曳列調整順序，放開後自動儲存</span>
+            <span>⠿</span><span id="cat-sort-hint">可拖曳列調整順序，放開後自動儲存</span><span id="cat-result-count"></span>
         </div>
         <div class="overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left" style="min-width:700px">
@@ -1237,7 +1243,8 @@ body.mobile-admin{font-size:13px;}
                         <th class="p-3 whitespace-nowrap">English</th>
                         <th class="p-3 whitespace-nowrap">日本語</th>
                         <th class="p-3 whitespace-nowrap">한국어</th>
-                        <th class="p-3 whitespace-nowrap text-center">顯示</th>
+                        <th class="p-3 whitespace-nowrap text-center">前台顯示</th>
+                        <th class="p-3 whitespace-nowrap text-center" title="只影響員工編輯訂單的分類選單">改單顯示</th>
                         <th class="p-3 whitespace-nowrap">操作</th>
                     </tr>
                 </thead>
@@ -2131,12 +2138,22 @@ function parseSetSubs(innerRaw){
     return Object.values(map);
 }
 function flvTag(flv){
-    return flv?`<span style="font-size:10px;color:var(--gold);margin-left:3px;font-weight:500">[${flv}]</span>`:'';
+    return flv?`<span style="font-size:10px;color:var(--gold);margin-left:3px;font-weight:500">[${escapeHtml(flv)}]</span>`:'';
 }
 
 const SUPABASE_URL = 'https://pydlnqriztpzgxbjuohm.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ISKUWOXUR9A-1y81xCOUXg_8-zNle3v';
 const _s = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function escapeHtml(value){
+    return String(value??'').replace(/[&<>"']/g,char=>({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    })[char]);
+}
+function escapeJsString(value){
+    return String(value??'').replace(/[\\'"<>&\r\n\u2028\u2029]/g,char=>
+        '\\u'+char.charCodeAt(0).toString(16).padStart(4,'0'));
+}
 
 let allMenuItems=[], allCategories=[], allCampaigns=[], curEditOrder=null, editCart=[];
 let editMenuLoadVersion=0, editOrderCategories=[];
@@ -2271,7 +2288,7 @@ function toast(msg, type='success', duration=2800) {
     const icons = { success:'✅', error:'❌', warn:'⚠️', info:'ℹ️' };
     const el = document.createElement('div');
     el.className = `toast-item ${type}`;
-    el.innerHTML = `<span>${icons[type]||'•'}</span><span>${msg}</span>`;
+    el.innerHTML = `<span>${icons[type]||'•'}</span><span>${escapeHtml(msg)}</span>`;
     c.appendChild(el);
     setTimeout(() => {
         el.classList.add('out');
@@ -2451,21 +2468,21 @@ async function loadOrders() {
         const synced=o.status==='synced';
         // 分隔線：只用訂位日期區分
         return `
-        <div id="order-card-${o.id}" class="order-card ${(o.status==='confirmed'||o.status==='synced')?'completed':''} ${(o.status==='confirming'||!o.status||o.status==='pending')?'status-confirming':''} ${!o.booking_date?'no-booking':o.is_takeout?'is-takeout':'is-dine-in'} collapsed ${selectedOrderIds.has(o.id)?'ring-2 ring-red-300':''}">
-            <div class="order-header" onclick="toggleOrderCard('${o.id}')">
+        <div id="order-card-${escapeHtml(o.id)}" class="order-card ${(o.status==='confirmed'||o.status==='synced')?'completed':''} ${(o.status==='confirming'||!o.status||o.status==='pending')?'status-confirming':''} ${!o.booking_date?'no-booking':o.is_takeout?'is-takeout':'is-dine-in'} collapsed ${selectedOrderIds.has(o.id)?'ring-2 ring-red-300':''}">
+            <div class="order-header" onclick="toggleOrderCard('${escapeJsString(o.id)}')">
                 <input type="checkbox" ${selectedOrderIds.has(o.id)?'checked':''} onclick="event.stopPropagation()"
-                    onchange="toggleOrderSelect('${o.id}',this.checked)"
+                    onchange="toggleOrderSelect('${escapeJsString(o.id)}',this.checked)"
                     class="accent-red-400 w-4 h-4 flex-shrink-0 cursor-pointer">
                 <div class="order-status-dot ${synced?'synced':'pending'}"></div>
-                <div class="order-name">${o.customer_name}</div>
+                <div class="order-name">${escapeHtml(o.customer_name)}</div>
                 ${o.is_takeout?'<span style="font-size:10px;font-weight:700;background:#fffbeb;color:#d97706;border:1px solid #f59e0b;padding:2px 7px;border-radius:999px;flex-shrink:0">🥡外帶</span>':''}
-                <span class="text-xs font-bold" style="color:var(--stone);flex-shrink:0">${o.phone}</span>
-                <span class="order-badge ${o.status||'confirming'}">${
+                <span class="text-xs font-bold" style="color:var(--stone);flex-shrink:0">${escapeHtml(o.phone)}</span>
+                <span class="order-badge ${escapeHtml(o.status||'confirming')}">${
   o.status==='confirmed'?'確認完成':
   o.status==='ended'?'已結束':
   o.status==='synced'?'確認完成':'確認中'
 }</span>
-                <div class="order-amount">$${o.total_price}</div>
+                <div class="order-amount">$${escapeHtml(o.total_price)}</div>
                 <div class="ml-1 text-right flex-shrink-0">
                     ${bTime
                         ?`<div style="font-size:13px;font-weight:900;color:var(--pine);letter-spacing:0.02em">📅 ${bTime.slice(5,10).replace('-','/')}${bTime.slice(11,16)!=='00:00'?' '+bTime.slice(11,16):''}</div>
@@ -2473,7 +2490,7 @@ async function loadOrders() {
                         :`<div class="order-time-badge">${new Date(o.created_at).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>`
                     }
                 </div>
-                <svg class="w-4 h-4 text-slate-300 flex-shrink-0 ml-1 transition-transform" id="chevron-${o.id}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                <svg class="w-4 h-4 text-slate-300 flex-shrink-0 ml-1 transition-transform" id="chevron-${escapeHtml(o.id)}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </div>
             <div class="order-body">
 
@@ -2483,11 +2500,11 @@ async function loadOrders() {
                     <div class="order-fields-grid">
                         <div class="order-field">
                             <label>姓名</label>
-                            <input type="text" value="${o.customer_name||''}" onchange="updateOrderData('${o.id}','customer_name',this.value,this)" placeholder="姓名">
+                            <input type="text" value="${escapeHtml(o.customer_name||'')}" onchange="updateOrderData('${escapeJsString(o.id)}','customer_name',this.value,this)" placeholder="姓名">
                         </div>
                         <div class="order-field">
                             <label>電話</label>
-                            <input type="tel" value="${o.phone||''}" onchange="updateOrderData('${o.id}','phone',this.value,this)" placeholder="電話">
+                            <input type="tel" value="${escapeHtml(o.phone||'')}" onchange="updateOrderData('${escapeJsString(o.id)}','phone',this.value,this)" placeholder="電話">
                         </div>
                     </div>
                 </div>
@@ -2498,11 +2515,11 @@ async function loadOrders() {
                     <div class="order-fields-grid">
                         <div class="order-field">
                             <label>訂位日期</label>
-                            <input type="date" id="bdate-${o.id}" value="${bTime.split('T')[0]||''}" onchange="saveBookingDate('${o.id}',this.value)">
+                            <input type="date" id="bdate-${escapeHtml(o.id)}" value="${bTime.split('T')[0]||''}" onchange="saveBookingDate('${escapeJsString(o.id)}',this.value)">
                         </div>
                         <div class="order-field">
                             <label>訂位時間</label>
-                            <select id="btime-${o.id}" onchange="saveBookingTime('${o.id}',this.value)">
+                            <select id="btime-${escapeHtml(o.id)}" onchange="saveBookingTime('${escapeJsString(o.id)}',this.value)">
                                 <option value="">-- 選擇時間 --</option>
                                 ${[11,12,13,14,15,17,18,19,20].flatMap(h=>(h===20?[0,15,30,45]:[0,15,30,45]).map(m=>{const hh=String(h).padStart(2,'0'),mm=String(m).padStart(2,'0'),val=`${hh}:${mm}`,cur=bTime?bTime.split('T')[1]?.slice(0,5):'';return`<option value="${val}"${cur===val?' selected':''}>${val}</option>`;})).join('')}
                             </select>
@@ -2510,8 +2527,8 @@ async function loadOrders() {
                         <div class="order-field">
                             <label>桌號</label>
                             <div style="display:flex;align-items:center;gap:6px">
-                                <input type="text" value="${o.table_no||''}" onchange="updateOrderData('${o.id}','table_no',this.value,this)" placeholder="無" style="flex:1">
-                                <button type="button" onclick="handleTakeoutChange('${o.id}',this)" data-checked="${o.is_takeout?'1':''}" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;padding:5px 9px;border-radius:8px;border:1.5px solid ${o.is_takeout?'#f59e0b':'var(--border)'};background:${o.is_takeout?'#fffbeb':'#f8fafc'};cursor:pointer;transition:all 0.2s;font-family:'Noto Sans TC',sans-serif">
+                                <input type="text" value="${escapeHtml(o.table_no||'')}" onchange="updateOrderData('${escapeJsString(o.id)}','table_no',this.value,this)" placeholder="無" style="flex:1">
+                                <button type="button" onclick="handleTakeoutChange('${escapeJsString(o.id)}',this)" data-checked="${o.is_takeout?'1':''}" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;padding:5px 9px;border-radius:8px;border:1.5px solid ${o.is_takeout?'#f59e0b':'var(--border)'};background:${o.is_takeout?'#fffbeb':'#f8fafc'};cursor:pointer;transition:all 0.2s;font-family:'Noto Sans TC',sans-serif">
                                     <span style="font-size:13px;line-height:1">${o.is_takeout?'🥡':'🍽'}</span>
                                     <span style="font-size:10px;font-weight:700;color:${o.is_takeout?'#d97706':'var(--stone)'};line-height:1">外帶</span>
                                 </button>
@@ -2519,7 +2536,7 @@ async function loadOrders() {
                         </div>
                         <div class="order-field">
                             <label>活動代號</label>
-                            <select onchange="updateOrderData('${o.id}','campaign_code',this.value,this)">
+                            <select onchange="updateOrderData('${escapeJsString(o.id)}','campaign_code',this.value,this)">
                                 <option value="">無</option>
                                 ${allCampaigns.map(c=>`<option value="${c.code_name}"${o.campaign_code===c.code_name?' selected':''}>${c.code_name}</option>`).join('')}
                             </select>
@@ -2533,15 +2550,15 @@ async function loadOrders() {
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
                         <div class="order-field">
                             <label>大人</label>
-                            <input type="number" min="0" value="${o.adult_count||0}" onchange="updateOrderData('${o.id}','adult_count',this.value,this)">
+                            <input type="number" min="0" value="${escapeHtml(o.adult_count||0)}" onchange="updateOrderData('${escapeJsString(o.id)}','adult_count',this.value,this)">
                         </div>
                         <div class="order-field">
                             <label>小孩</label>
-                            <input type="number" min="0" value="${o.kid_count||0}" onchange="updateOrderData('${o.id}','kid_count',this.value,this)">
+                            <input type="number" min="0" value="${escapeHtml(o.kid_count||0)}" onchange="updateOrderData('${escapeJsString(o.id)}','kid_count',this.value,this)">
                         </div>
                         <div class="order-field">
                             <label>兒童</label>
-                            <input type="number" min="0" value="${o.child_count||0}" onchange="updateOrderData('${o.id}','child_count',this.value,this)">
+                            <input type="number" min="0" value="${escapeHtml(o.child_count||0)}" onchange="updateOrderData('${escapeJsString(o.id)}','child_count',this.value,this)">
                         </div>
                     </div>
                 </div>
@@ -2567,14 +2584,14 @@ async function loadOrders() {
                             html+=sets.map(set=>`
                             <div style="border:1.5px solid rgba(184,145,80,0.3);border-radius:10px;overflow:hidden;margin-bottom:8px">
                                 <div style="background:rgba(184,145,80,0.08);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(184,145,80,0.2)">
-                                    <span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 ${set.brand}</span>
-                                    <span style="font-weight:900;font-size:13px;color:var(--gold)">${set.qty} 套</span>
+                                    <span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 ${escapeHtml(set.brand)}</span>
+                                    <span style="font-weight:900;font-size:13px;color:var(--gold)">${escapeHtml(set.qty)} 套</span>
                                 </div>
                                 <div style="padding:4px 12px">
                                     ${set.subList.map(({name,flv,qty:sq})=>`
                                     <div class="order-item-row">
                                         <div style="width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0"></div>
-                                        <div class="order-item-name" style="font-size:11px">${name}${flv?`<span style="color:var(--gold);margin-left:3px;font-size:10px">[${flv}]</span>`:''}</div>
+                                        <div class="order-item-name" style="font-size:11px">${escapeHtml(name)}${flv?`<span style="color:var(--gold);margin-left:3px;font-size:10px">[${escapeHtml(flv)}]</span>`:''}</div>
                                         <div style="font-weight:900;color:var(--pine);font-size:12px">${set.qty*sq}</div>
                                         <div style="font-size:10px;color:var(--stone);margin-left:2px">份</div>
                                     </div>`).join('')}
@@ -2592,7 +2609,7 @@ async function loadOrders() {
                                     ${singleEntries.map(({name,flv,qty})=>`
                                     <div class="order-item-row">
                                         <div class="order-item-dot"></div>
-                                        <div class="order-item-name">${name}${flv?`<span style="font-size:10px;color:var(--gold);margin-left:4px;font-weight:500">[${flv}]</span>`:''}</div>
+                                        <div class="order-item-name">${escapeHtml(name)}${flv?`<span style="font-size:10px;color:var(--gold);margin-left:4px;font-weight:500">[${escapeHtml(flv)}]</span>`:''}</div>
                                         <div style="font-weight:900;color:var(--pine);font-size:13px">${qty}</div>
                                         <div style="font-size:10px;color:var(--stone);margin-left:2px">份</div>
                                     </div>`).join('')}
@@ -2603,7 +2620,7 @@ async function loadOrders() {
                     })()}
                     ${`<div style="margin-bottom:10px">
                     <div class="order-section-label">📝 顧客備註</div>
-                    <textarea id="cust-note-${o.id}" rows="2" placeholder="無備註" onblur="updateOrderData('${o.id}','note',this.value,this)" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--pine);font-weight:600">${o.note||''}</textarea>
+                    <textarea id="cust-note-${escapeHtml(o.id)}" rows="2" placeholder="無備註" onblur="updateOrderData('${escapeJsString(o.id)}','note',this.value,this)" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--pine);font-weight:600">${escapeHtml(o.note||'')}</textarea>
                 </div>`}
                 </div>
 
@@ -2611,15 +2628,15 @@ async function loadOrders() {
                 <div class="order-section" style="margin-bottom:10px">
                     <div class="order-section-label">📌 後台備註（內部使用）</div>
                     <div style="display:flex;gap:6px;align-items:flex-start">
-                        <textarea id="admin-note-${o.id}" rows="2" placeholder="輸入內部備註…（不顯示給顧客）" onblur="saveAdminNote('${o.id}',this.value)" style="flex:1;border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;font-size:11px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--ink);transition:border 0.2s" onfocus="this.style.borderColor='var(--gold)'" onblurCapture="this.style.borderColor='var(--border)'">${o.admin_note||''}</textarea>
+                        <textarea id="admin-note-${escapeHtml(o.id)}" rows="2" placeholder="輸入內部備註…（不顯示給顧客）" onblur="saveAdminNote('${escapeJsString(o.id)}',this.value)" style="flex:1;border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;font-size:11px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--ink);transition:border 0.2s" onfocus="this.style.borderColor='var(--gold)'" onblurCapture="this.style.borderColor='var(--border)'">${escapeHtml(o.admin_note||'')}</textarea>
                     </div>
                 </div>
                 <div class="order-actions">
-                    <button onclick="openEditOrder('${o.id}')" class="btn btn-ghost btn-sm flex-1 justify-center">修改細項</button>
-                    <button onclick="toggleSync('${o.id}','${o.status}')" class="btn btn-sm flex-[1.5] justify-center ${o.status==='confirmed'||o.status==='synced'?'btn-ghost':'btn-primary'} ${o.status==='ended'?'opacity-50 pointer-events-none':''}">
+                    <button onclick="openEditOrder('${escapeJsString(o.id)}')" class="btn btn-ghost btn-sm flex-1 justify-center">修改細項</button>
+                    <button onclick="toggleSync('${escapeJsString(o.id)}','${escapeJsString(o.status)}')" class="btn btn-sm flex-[1.5] justify-center ${o.status==='confirmed'||o.status==='synced'?'btn-ghost':'btn-primary'} ${o.status==='ended'?'opacity-50 pointer-events-none':''}">
   ${o.status==='confirmed'||o.status==='synced'?'↩ 退回確認中':o.status==='ended'?'已結束':'✓ 已確認'}
 </button>
-                    <button onclick="delOrder('${o.id}')" class="btn btn-danger btn-sm px-3">🗑</button>
+                    <button onclick="delOrder('${escapeJsString(o.id)}')" class="btn btn-danger btn-sm px-3">🗑</button>
                 </div>
             </div>
         </div>`;
@@ -2870,12 +2887,13 @@ async function openEditOrder(id){
         toast('菜單載入失敗：'+(itemsError||catsError).message,'error');return;
     }
     allMenuItems=items||[];
-    editOrderCategories=cats||[];
+    editOrderCategories=(cats||[]).filter(c=>c.is_backend_visible!==false);
     renderEditCategoryNav();
 }
 function renderEditCategoryNav(showAll=false){
     const code=curEditOrder?.campaign_code;
-    const cats=code&&!showAll?editOrderCategories.filter(c=>c.campaign_code===code):editOrderCategories;
+    const available=editOrderCategories.filter(c=>c.is_backend_visible!==false);
+    const cats=code&&!showAll?available.filter(c=>c.campaign_code===code):available;
     const nav=document.getElementById('edit-cat-nav');
     nav.replaceChildren();
     cats.forEach(c=>{
@@ -2891,7 +2909,7 @@ function renderEditCategoryNav(showAll=false){
         nav.appendChild(toggle);
     }
     if(cats.length)renderEditMenu(cats[0].id);
-    else document.getElementById('edit-menu-grid').textContent='此活動尚未綁定菜單分類，可切換全部分類。';
+    else document.getElementById('edit-menu-grid').textContent=code&&!showAll?'此活動目前沒有可供改單的分類，可切換全部分類。':'目前沒有開放改單的分類；原訂單餐點仍保留。';
 }
 function refreshEditCart(){
     document.getElementById('edit-cart-list').innerHTML=editCart.map((item,idx)=>{
@@ -2923,9 +2941,9 @@ function refreshEditCart(){
             +'<button onclick="editCart.splice('+idx+',1);refreshEditCart();" style="position:absolute;top:8px;right:10px;background:none;border:none;color:#ef4444;font-size:16px;cursor:pointer;font-weight:900;line-height:1">✕</button>'
             // 品名（可點擊修改細項）
             +'<div onclick="openEditPop(null,'+idx+')" style="cursor:pointer;padding-right:24px;margin-bottom:10px">'
-            +'<div style="font-weight:900;font-size:13px;color:var(--pine)">'+displayName+'</div>'
-            +(subStr?'<div style="font-size:10px;color:var(--stone);margin-top:3px;line-height:1.4">'+subStr+'</div>':'')
-            +'<div style="font-size:11px;font-weight:900;color:var(--gold);margin-top:4px">$'+item.price+'</div>'
+            +'<div style="font-weight:900;font-size:13px;color:var(--pine)">'+escapeHtml(displayName)+'</div>'
+            +(subStr?'<div style="font-size:10px;color:var(--stone);margin-top:3px;line-height:1.4">'+escapeHtml(subStr)+'</div>':'')
+            +'<div style="font-size:11px;font-weight:900;color:var(--gold);margin-top:4px">$'+escapeHtml(item.price)+'</div>'
             +'</div>'
             // 份數控制
             +'<div style="display:flex;align-items:center;gap:8px;border-top:1px solid var(--border);padding-top:10px">'
@@ -3236,6 +3254,9 @@ async function saveOrderChange(){
     else toast('更新失敗','error');
 }
 function renderEditMenu(cid){
+    if(!editOrderCategories.some(c=>String(c.id)===String(cid)&&c.is_backend_visible!==false)){
+        document.getElementById('edit-menu-grid').textContent='此分類未開放改單；原訂單餐點仍保留。';return;
+    }
     const filtered=allMenuItems.filter(i=>String(i.category_id)===String(cid)).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
     document.querySelectorAll('#edit-cat-nav .edit-cat-btn').forEach(button=>{
         const active=button.dataset.categoryId===String(cid);
@@ -3271,30 +3292,51 @@ async function delCampaign(id){const ok=await confirm2({icon:'🗑',title:'刪�
 
 // ── CATEGORIES ──
 async function loadCats(){
-    const{data}=await _s.from('categories').select('*').order('sort_order');
-    allCategories=data||[];
-    document.getElementById('cat-list-table').innerHTML=data.map(c=>`
-        <tr class="border-b hover:bg-slate-50 transition text-sm text-left cat-drag-row"
-            draggable="true" data-cat-id="${c.id}"
-            ondragstart="catDragStart(event)"
-            ondragover="catDragOver(event)"
-            ondrop="catDrop(event)"
-            ondragend="catDragEnd(event)">
-            <td class="p-3 cursor-grab text-slate-300 text-base select-none">⠿</td>
-            <td class="p-3 font-bold whitespace-nowrap" style="color:var(--pine)">${c.name}</td>
-            <td class="p-3"><input type="text" value="${c.name_en||''}" onchange="updateCatLang('${c.id}','name_en',this.value)" placeholder="English" class="border rounded-lg text-xs p-1.5 w-28 outline-none focus:border-green-700"></td>
-            <td class="p-3"><input type="text" value="${c.name_ja||''}" onchange="updateCatLang('${c.id}','name_ja',this.value)" placeholder="日本語" class="border rounded-lg text-xs p-1.5 w-28 outline-none focus:border-green-700"></td>
-            <td class="p-3"><input type="text" value="${c.name_ko||''}" onchange="updateCatLang('${c.id}','name_ko',this.value)" placeholder="한국어" class="border rounded-lg text-xs p-1.5 w-28 outline-none focus:border-green-700"></td>
-            <td class="p-3 text-center"><input type="checkbox" ${c.is_visible?'checked':''} onchange="updateCatVis('${c.id}',this.checked)" class="accent-green-700 w-4 h-4"></td>
-            <td class="p-3"><button onclick="delCat('${c.id}')" class="btn btn-danger btn-sm">刪除</button></td>
-        </tr>`).join('');
-    document.getElementById('m-cat').innerHTML=(data||[]).map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
-    document.getElementById('menu-cat-filter').innerHTML='<option value="all">所有分類</option>'+(data||[]).map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    const{data,error}=await _s.from('categories').select('*').order('sort_order');
+    if(error){toast('分類載入失敗：'+error.message,'error');return;}
+    allCategories=data||[];renderCategoryTable();syncCategorySelects();
+}
+function syncCategorySelects(){
+    for(const id of ['m-cat','menu-cat-filter']){
+        const select=document.getElementById(id);if(!select)continue;const previous=select.value;
+        select.replaceChildren();if(id==='menu-cat-filter')select.add(new Option('所有分類','all'));
+        allCategories.forEach(c=>select.add(new Option(c.name,String(c.id))));
+        if(Array.from(select.options).some(o=>o.value===previous))select.value=previous;
+    }
+}
+function categoryFiltersActive(){return ['cat-front-filter','cat-back-filter'].some(id=>document.getElementById(id)?.value!=='all');}
+function renderCategoryTable(){
+    const front=document.getElementById('cat-front-filter')?.value||'all',back=document.getElementById('cat-back-filter')?.value||'all';
+    const matches=(filter,shown)=>filter==='all'||(filter==='shown'?shown:!shown);
+    const cats=allCategories.filter(c=>matches(front,Boolean(c.is_visible))&&matches(back,c.is_backend_visible!==false));
+    const body=document.getElementById('cat-list-table');body.replaceChildren();const filtered=categoryFiltersActive();
+    document.getElementById('cat-sort-hint').textContent=filtered?'篩選中；切回全部分類後可拖曳排序':'可拖曳列調整順序，放開後自動儲存';
+    document.getElementById('cat-result-count').textContent=cats.length+' / '+allCategories.length+' 個分類';
+    cats.forEach(c=>{
+        const row=document.createElement('tr');row.className='cat-drag-row';row.dataset.catId=String(c.id);row.draggable=!filtered;
+        row.addEventListener('dragstart',catDragStart);row.addEventListener('dragover',catDragOver);row.addEventListener('drop',catDrop);row.addEventListener('dragend',catDragEnd);
+        const handle=document.createElement('td');handle.className='cat-drag-handle';handle.textContent='⠿';row.append(handle);
+        for(const [field,label]of [['name','中文名稱'],['name_en','English'],['name_ja','日本語'],['name_ko','한국어']]){
+            const td=document.createElement('td'),input=document.createElement('input');td.dataset.label=label;
+            input.type='text';input.value=c[field]||'';input.maxLength=100;input.className='filter-input cat-name-input';input.dataset.field=field;input.setAttribute('aria-label',label);input.placeholder=label;
+            input.addEventListener('change',()=>updateCatLang(c.id,field,input.value,input));td.append(input);row.append(td);
+        }
+        for(const [field,label]of [['is_visible','前台顯示'],['is_backend_visible','改單顯示']]){
+            const td=document.createElement('td'),labelEl=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span');
+            input.type='checkbox';input.checked=field==='is_visible'?Boolean(c.is_visible):c.is_backend_visible!==false;input.dataset.field=field;input.setAttribute('aria-label',label);span.textContent=label;
+            labelEl.className='category-toggle-label';labelEl.append(input,span);td.append(labelEl);row.append(td);
+            input.addEventListener('change',()=>updateCategoryVisibility(c.id,field,input.checked,input));
+        }
+        const td=document.createElement('td'),button=document.createElement('button');button.type='button';button.className='btn btn-danger btn-sm';button.textContent='刪除';button.addEventListener('click',()=>delCat(c.id));td.append(button);row.append(td);body.append(row);
+    });
+    if(!cats.length){const row=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='沒有符合此狀態的分類';td.className='category-empty';row.append(td);body.append(row);}
+    if(document.body.classList.contains('mobile-admin')&&typeof mobileSortControls==='function')mobileSortControls(body,':scope>tr.cat-drag-row','categories');
 }
 
 // ── 分類拖曳排序 ──
 let catDragSrcId=null;
 function catDragStart(e){
+    if(categoryFiltersActive()||e.target.closest('input,button,label')){e.preventDefault();return;}
     catDragSrcId=e.currentTarget.dataset.catId;
     e.currentTarget.style.opacity='0.4';
     e.dataTransfer.effectAllowed='move';
@@ -3310,6 +3352,7 @@ function catDragOver(e){
 }
 async function catDrop(e){
     e.preventDefault();
+    if(categoryFiltersActive())return;
     const targetId=e.currentTarget.dataset.catId;
     e.currentTarget.classList.remove('bg-amber-50');
     if(!catDragSrcId||catDragSrcId===targetId)return;
@@ -3325,10 +3368,27 @@ async function catDrop(e){
     toast('分類順序已儲存 ✓');
     await loadCats();
 }
-async function updateCatVis(id,b){await _s.from('categories').update({is_visible:b}).eq('id',id);toast(b?'分類已顯示':'分類已隱藏');}
-async function updateCatLang(id,field,val){await _s.from('categories').update({[field]:val||null}).eq('id',id);toast('已更新');}
-async function addCat(){const n=document.getElementById('new-cat').value.trim();if(!n)return;await _s.from('categories').insert([{name:n,sort_order:99,is_visible:true}]);loadCats();toast(`分類「${n}」已新增`);}
-async function delCat(id){const ok=await confirm2({icon:'🗑',title:'刪除分類',msg:'確定刪除此分類？',okText:'刪除',danger:true});if(ok){await _s.from('categories').delete().eq('id',id);loadCats();toast('已刪除');}}
+async function updateCategoryVisibility(id,field,value,input){
+    if(!['is_visible','is_backend_visible'].includes(field))return false;
+    const category=allCategories.find(c=>String(c.id)===String(id));if(!category)return false;
+    const previous=field==='is_backend_visible'?category[field]!==false:Boolean(category[field]);if(input)input.disabled=true;
+    try{const {error}=await _s.from('categories').update({[field]:value}).eq('id',id);if(error)throw error;
+        category[field]=value;editOrderCategories=editOrderCategories.filter(c=>String(c.id)!==String(id));if(category.is_backend_visible!==false)editOrderCategories.push({...category});
+        if(!document.getElementById('order-edit-modal').classList.contains('hidden'))renderEditCategoryNav();
+        renderCategoryTable();toast((field==='is_visible'?'前台':'改單分類')+(value?'已顯示':'已隱藏'));return true;
+    }catch(error){if(input){input.checked=previous;input.disabled=false;}toast(field==='is_backend_visible'&&/is_backend_visible/i.test(error.message||'')?'請先執行 category_backend_visibility_migration.sql，再重新整理。':'儲存失敗，設定未變更','error');return false;}
+}
+async function updateCatVis(id,value){return updateCategoryVisibility(id,'is_visible',value);}
+async function updateCatLang(id,field,val,input){
+    if(!['name','name_en','name_ja','name_ko'].includes(field))return false;
+    const category=allCategories.find(c=>String(c.id)===String(id));if(!category)return false;const value=val.trim(),previous=category[field]||'';
+    if(field==='name'&&!value){if(input)input.value=previous;toast('中文名稱不可空白','warn');return false;}if(input)input.disabled=true;
+    try{const {error}=await _s.from('categories').update({[field]:value||null}).eq('id',id);if(error)throw error;category[field]=value||null;
+        editOrderCategories.forEach(c=>{if(String(c.id)===String(id))c[field]=value||null;});syncCategorySelects();renderCategoryTable();toast('分類名稱已更新');return true;
+    }catch{if(input){input.value=previous;input.disabled=false;}toast('名稱儲存失敗，請重試','error');return false;}
+}
+async function addCat(){const input=document.getElementById('new-cat'),name=input.value.trim();if(!name)return;const {error}=await _s.from('categories').insert([{name,sort_order:99,is_visible:true}]);if(error){toast('新增分類失敗','error');return;}input.value='';await loadCats();toast('分類已新增');}
+async function delCat(id){const ok=await confirm2({icon:'🗑',title:'刪除分類',msg:'確定刪除此分類？',okText:'刪除',danger:true});if(ok){const {error}=await _s.from('categories').delete().eq('id',id);if(error){toast('刪除失敗，分類未變更','error');return;}await loadCats();toast('已刪除');}}
 
 // ── FLAVORS ──
 let flvEditId=null; // 編輯中的 group id（null = 新增）
@@ -4103,8 +4163,8 @@ function renderReports(orders, setMenuNames=new Set()){
         :sorted.map(([key,count],i)=>{
             return`<tr class="hover:bg-slate-50 transition">
                 <td class="px-5 py-3 text-xs font-bold text-slate-300">${i+1}</td>
-                <td class="px-5 py-3 font-bold text-slate-700" style="word-break:break-all">${key}</td>
-                <td class="px-5 py-3 text-right"><span class="font-serif font-black text-xl" style="color:var(--pine)">${count}</span><span class="text-xs text-slate-300 ml-1">份</span></td>
+                <td class="px-5 py-3 font-bold text-slate-700" style="word-break:break-all">${escapeHtml(key)}</td>
+                <td class="px-5 py-3 text-right"><span class="font-serif font-black text-xl" style="color:var(--pine)">${escapeHtml(count)}</span><span class="text-xs text-slate-300 ml-1">份</span></td>
             </tr>`;
         }).join('');
     document.getElementById('set-menu-body').innerHTML=Object.keys(setMenuCount).length===0
@@ -4114,18 +4174,18 @@ function renderReports(orders, setMenuNames=new Set()){
             const subsHtml=Object.entries(subs).map(([subName,subCount])=>`
                 <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,0.04);font-size:12px">
                     <div style="width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0"></div>
-                    <div style="flex:1;color:var(--ink)">${subName}</div>
-                    <div style="font-weight:900;color:var(--pine);font-size:13px">${subCount}</div>
+                    <div style="flex:1;color:var(--ink)">${escapeHtml(subName)}</div>
+                    <div style="font-weight:900;color:var(--pine);font-size:13px">${escapeHtml(subCount)}</div>
                     <div style="font-size:10px;color:var(--stone);margin-left:2px">份</div>
                 </div>`).join('');
             return`<div style="border:1.5px solid rgba(184,145,80,0.3);border-radius:14px;overflow:hidden">
                 <div style="background:rgba(184,145,80,0.08);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(184,145,80,0.2)">
                     <div>
-                        <div class="font-bold" style="color:var(--pine)">${name}</div>
+                        <div class="font-bold" style="color:var(--pine)">${escapeHtml(name)}</div>
                         <div class="text-xs text-slate-400 mt-0.5">套餐組合</div>
                     </div>
                     <div class="flex items-baseline gap-1">
-                        <span class="font-serif font-black text-2xl text-amber-600">${count}</span>
+                        <span class="font-serif font-black text-2xl text-amber-600">${escapeHtml(count)}</span>
                         <span class="text-xs text-slate-300 font-bold">套</span>
                     </div>
                 </div>
@@ -4159,11 +4219,11 @@ function renderReports(orders, setMenuNames=new Set()){
         sets.forEach(set=>{
             itemsHtml+=`<div style="border:1.5px solid rgba(184,145,80,0.3);border-radius:10px;overflow:hidden;margin-bottom:8px">
                 <div style="background:rgba(184,145,80,0.08);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(184,145,80,0.2)">
-                    <span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 ${set.brand}</span>
-                    <span style="font-weight:900;font-size:13px;color:var(--gold)">${set.qty} 套</span>
+                    <span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 ${escapeHtml(set.brand)}</span>
+                    <span style="font-weight:900;font-size:13px;color:var(--gold)">${escapeHtml(set.qty)} 套</span>
                 </div>
                 <div style="padding:4px 12px">
-                ${set.subList.map(({name,flv,qty:sq})=>`<div class="order-item-row"><div style="width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0"></div><div class="order-item-name" style="font-size:11px">${name}${flv?`<span style="color:var(--gold);margin-left:3px;font-size:10px">[${flv}]</span>`:''}</div><div style="font-weight:900;color:var(--pine);font-size:12px">${set.qty*sq}</div><div style="font-size:10px;color:var(--stone);margin-left:2px">份</div></div>`).join('')}
+                ${set.subList.map(({name,flv,qty:sq})=>`<div class="order-item-row"><div style="width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0"></div><div class="order-item-name" style="font-size:11px">${escapeHtml(name)}${flv?`<span style="color:var(--gold);margin-left:3px;font-size:10px">[${escapeHtml(flv)}]</span>`:''}</div><div style="font-weight:900;color:var(--pine);font-size:12px">${set.qty*sq}</div><div style="font-size:10px;color:var(--stone);margin-left:2px">份</div></div>`).join('')}
                 </div>
             </div>`;
         });
@@ -4174,26 +4234,26 @@ function renderReports(orders, setMenuNames=new Set()){
                     <span style="font-weight:900;font-size:11px;color:var(--stone);text-transform:uppercase;letter-spacing:.1em">單點</span>
                 </div>
                 <div style="padding:4px 12px">
-                ${singleEntries.map(({name,flv,qty})=>`<div class="order-item-row"><div class="order-item-dot"></div><div class="order-item-name">${name}${flv?`<span style="font-size:10px;color:var(--gold);margin-left:4px;font-weight:500">[${flv}]</span>`:''}</div><div style="font-weight:900;color:var(--pine);font-size:13px">${qty}</div><div style="font-size:10px;color:var(--stone);margin-left:2px">份</div></div>`).join('')}
+                ${singleEntries.map(({name,flv,qty})=>`<div class="order-item-row"><div class="order-item-dot"></div><div class="order-item-name">${escapeHtml(name)}${flv?`<span style="font-size:10px;color:var(--gold);margin-left:4px;font-weight:500">[${escapeHtml(flv)}]</span>`:''}</div><div style="font-weight:900;color:var(--pine);font-size:13px">${qty}</div><div style="font-size:10px;color:var(--stone);margin-left:2px">份</div></div>`).join('')}
                 </div>
             </div>`;
         }
         return`<div class="order-card collapsed">
-            <div class="order-header" onclick="this.parentElement.classList.toggle('collapsed');const cv=document.getElementById('rpt-chevron-${o.id}');if(cv)cv.style.transform=this.parentElement.classList.contains('collapsed')?'':'rotate(180deg)'">
+            <div class="order-header" onclick="this.parentElement.classList.toggle('collapsed');const cv=document.getElementById('rpt-chevron-${escapeJsString(o.id)}');if(cv)cv.style.transform=this.parentElement.classList.contains('collapsed')?'':'rotate(180deg)'">
                 <div class="order-status-dot ${synced?'synced':'pending'}"></div>
-                <div class="order-name">${o.customer_name||'—'}</div>
-                <span class="text-xs font-bold" style="color:var(--stone);flex-shrink:0">${o.phone||'—'}</span>
-                <span class="order-badge ${o.status||'confirming'}">${
+                <div class="order-name">${escapeHtml(o.customer_name||'—')}</div>
+                <span class="text-xs font-bold" style="color:var(--stone);flex-shrink:0">${escapeHtml(o.phone||'—')}</span>
+                <span class="order-badge ${escapeHtml(o.status||'confirming')}">${
   o.status==='confirmed'?'確認完成':
   o.status==='ended'?'已結束':
   o.status==='synced'?'確認完成':'確認中'
 }</span>
-                <div class="order-amount">$${o.total_price}</div>
+                <div class="order-amount">$${escapeHtml(o.total_price)}</div>
                 <div class="ml-1 text-right flex-shrink-0">
                     <div class="order-time-badge">${new Date(o.created_at).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
                     ${bTime?`<div style="font-size:10px;font-weight:900;color:#dc2626;margin-top:2px">📅 ${bTime.slice(5).replace('T',' ')}</div>`:''}
                 </div>
-                <svg id="rpt-chevron-${o.id}" class="w-4 h-4 text-slate-300 flex-shrink-0 ml-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                <svg id="rpt-chevron-${escapeHtml(o.id)}" class="w-4 h-4 text-slate-300 flex-shrink-0 ml-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </div>
             <div class="order-body">
                 <div class="order-section">
@@ -4201,16 +4261,16 @@ function renderReports(orders, setMenuNames=new Set()){
                     ${itemsHtml}
                     ${`<div style="margin-bottom:10px">
                     <div class="order-section-label">📝 顧客備註</div>
-                    <textarea id="cust-note-${o.id}" rows="2" placeholder="無備註" onblur="updateOrderData('${o.id}','note',this.value,this)" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--pine);font-weight:600">${o.note||''}</textarea>
+                    <textarea id="cust-note-${escapeHtml(o.id)}" rows="2" placeholder="無備註" onblur="updateOrderData('${escapeJsString(o.id)}','note',this.value,this)" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--pine);font-weight:600">${escapeHtml(o.note||'')}</textarea>
                 </div>`}
                 </div>
                 <div class="order-section" style="background:#f8fafc;border-radius:12px;padding:12px 14px">
                     <div class="flex flex-wrap gap-2 text-xs">
-                        ${o.table_no?`<span class="font-bold" style="color:var(--pine)">桌號：${o.table_no}</span><span style="color:var(--border)">·</span>`:''}
-                        ${o.adult_count?`<span>大人 <b style="color:var(--pine)">${o.adult_count}</b></span>`:''}
-                        ${o.kid_count?`<span>小孩 <b style="color:var(--pine)">${o.kid_count}</b></span>`:''}
-                        ${o.child_count?`<span>兒童 <b style="color:var(--pine)">${o.child_count}</b></span>`:''}
-                        ${o.campaign_code?`<span class="font-bold px-2 py-0.5 rounded-full text-[10px]" style="background:rgba(184,145,80,.12);color:var(--gold)">${o.campaign_code}</span>`:''}
+                        ${o.table_no?`<span class="font-bold" style="color:var(--pine)">桌號：${escapeHtml(o.table_no)}</span><span style="color:var(--border)">·</span>`:''}
+                        ${o.adult_count?`<span>大人 <b style="color:var(--pine)">${escapeHtml(o.adult_count)}</b></span>`:''}
+                        ${o.kid_count?`<span>小孩 <b style="color:var(--pine)">${escapeHtml(o.kid_count)}</b></span>`:''}
+                        ${o.child_count?`<span>兒童 <b style="color:var(--pine)">${escapeHtml(o.child_count)}</b></span>`:''}
+                        ${o.campaign_code?`<span class="font-bold px-2 py-0.5 rounded-full text-[10px]" style="background:rgba(184,145,80,.12);color:var(--gold)">${escapeHtml(o.campaign_code)}</span>`:''}
                     </div>
                 </div>
             </div>
@@ -5374,14 +5434,14 @@ async function loadEndedOrders(){
         const statusLabel=o.status==='ended'?'已結束':'確認完成';
         const statusBg=o.status==='ended'?'#f1f5f9':'#dcfce7';
         const statusClr=o.status==='ended'?'#64748b':'#16a34a';
-        return `<div class="order-card completed ${o.is_takeout?'is-takeout':'is-dine-in'} collapsed" id="order-card-${o.id}">
-            <div class="order-header" onclick="toggleOrderCard('${o.id}')">
+        return `<div class="order-card completed ${o.is_takeout?'is-takeout':'is-dine-in'} collapsed" id="order-card-${escapeHtml(o.id)}">
+            <div class="order-header" onclick="toggleOrderCard('${escapeJsString(o.id)}')">
                 <div class="order-status-dot synced"></div>
-                <div class="order-name">${o.customer_name}</div>
+                <div class="order-name">${escapeHtml(o.customer_name)}</div>
                 ${o.is_takeout?'<span style="font-size:10px;font-weight:700;background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd;padding:2px 7px;border-radius:999px;flex-shrink:0">🥡外帶</span>':''}
-                <span class="text-xs font-bold" style="color:var(--stone)">${o.phone||''}</span>
+                <span class="text-xs font-bold" style="color:var(--stone)">${escapeHtml(o.phone||'')}</span>
                 <span class="order-badge" style="background:${statusBg};color:${statusClr}">${statusLabel}</span>
-                <div class="order-amount">$${o.total_price}</div>
+                <div class="order-amount">$${escapeHtml(o.total_price)}</div>
                 <div class="ml-1 text-right flex-shrink-0">
                     ${bTime?`<div style="font-size:13px;font-weight:900;color:var(--pine)">📅 ${bTime.slice(5,10).replace('-','/')}${bTime.slice(11,16)!=='00:00'?' '+bTime.slice(11,16):''}</div>`:''}
                     <div class="order-time-badge" style="opacity:0.6">${new Date(o.created_at).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
@@ -5393,14 +5453,14 @@ async function loadEndedOrders(){
                 <div class="order-section">
                     <div class="order-section-label">👤 聯絡資訊</div>
                     <div class="order-fields-grid">
-                        <div class="order-field"><label>姓名</label><input type="text" value="${o.customer_name||''}" onchange="updateOrderData('${o.id}','customer_name',this.value,this)"></div>
-                        <div class="order-field"><label>電話</label><input type="tel" value="${o.phone||''}" onchange="updateOrderData('${o.id}','phone',this.value,this)"></div>
+                        <div class="order-field"><label>姓名</label><input type="text" value="${escapeHtml(o.customer_name||'')}" onchange="updateOrderData('${escapeJsString(o.id)}','customer_name',this.value,this)"></div>
+                        <div class="order-field"><label>電話</label><input type="tel" value="${escapeHtml(o.phone||'')}" onchange="updateOrderData('${escapeJsString(o.id)}','phone',this.value,this)"></div>
                     </div>
                 </div>
                 <!-- 備註 -->
                 <div style="margin-bottom:10px">
                     <div class="order-section-label">📝 顧客備註</div>
-                    <textarea id="cust-note-${o.id}" rows="2" placeholder="無備註" onblur="updateOrderData('${o.id}','note',this.value,this)" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--pine);font-weight:600">${o.note||''}</textarea>
+                    <textarea id="cust-note-${escapeHtml(o.id)}" rows="2" placeholder="無備註" onblur="updateOrderData('${escapeJsString(o.id)}','note',this.value,this)" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--pine);font-weight:600">${escapeHtml(o.note||'')}</textarea>
                 </div>
                 <!-- 餐點明細 -->
                 <div class="order-section">
@@ -5413,15 +5473,15 @@ async function loadEndedOrders(){
                             else{const key=flvTag?clean+'｜'+flvTag:clean;if(!singles[key])singles[key]={name:clean,flv:flvTag,qty:0};singles[key].qty+=qty;}
                         });
                         let html='';
-                        if(sets.length)html+=sets.map(set=>`<div style="border:1.5px solid rgba(184,145,80,0.3);border-radius:10px;overflow:hidden;margin-bottom:6px"><div style="background:rgba(184,145,80,0.08);padding:6px 12px;display:flex;justify-content:space-between"><span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 ${set.brand}</span><span style="font-weight:900;font-size:13px;color:var(--gold)">${set.qty} 套</span></div><div style="padding:4px 12px">${set.subList.map(({name,flv,qty:sq})=>`<div class="order-item-row"><div style="width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0"></div><div class="order-item-name" style="font-size:11px">${name}${flv?`<span style="color:var(--gold);margin-left:3px;font-size:10px">[${flv}]</span>`:''}</div><div style="font-weight:900;color:var(--pine);font-size:12px">${set.qty*sq}</div><div style="font-size:10px;color:var(--stone);margin-left:2px">份</div></div>`).join('')}</div></div>`).join('');
+                        if(sets.length)html+=sets.map(set=>`<div style="border:1.5px solid rgba(184,145,80,0.3);border-radius:10px;overflow:hidden;margin-bottom:6px"><div style="background:rgba(184,145,80,0.08);padding:6px 12px;display:flex;justify-content:space-between"><span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 ${escapeHtml(set.brand)}</span><span style="font-weight:900;font-size:13px;color:var(--gold)">${escapeHtml(set.qty)} 套</span></div><div style="padding:4px 12px">${set.subList.map(({name,flv,qty:sq})=>`<div class="order-item-row"><div style="width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0"></div><div class="order-item-name" style="font-size:11px">${escapeHtml(name)}${flv?`<span style="color:var(--gold);margin-left:3px;font-size:10px">[${escapeHtml(flv)}]</span>`:''}</div><div style="font-weight:900;color:var(--pine);font-size:12px">${set.qty*sq}</div><div style="font-size:10px;color:var(--stone);margin-left:2px">份</div></div>`).join('')}</div></div>`).join('');
                         const se=Object.values(singles);
-                        if(se.length)html+=`<div style="border:1.5px solid var(--border);border-radius:10px;overflow:hidden"><div style="background:#f8fafc;padding:6px 12px;border-bottom:1px solid var(--border)"><span style="font-weight:900;font-size:11px;color:var(--stone)">單點</span></div><div style="padding:4px 12px">${se.map(({name,flv,qty})=>`<div class="order-item-row"><div class="order-item-dot"></div><div class="order-item-name">${name}${flv?`<span style="font-size:10px;color:var(--gold);margin-left:4px">[${flv}]</span>`:''}</div><div style="font-weight:900;color:var(--pine);font-size:13px">${qty}</div><div style="font-size:10px;color:var(--stone);margin-left:2px">份</div></div>`).join('')}</div></div>`;
+                        if(se.length)html+=`<div style="border:1.5px solid var(--border);border-radius:10px;overflow:hidden"><div style="background:#f8fafc;padding:6px 12px;border-bottom:1px solid var(--border)"><span style="font-weight:900;font-size:11px;color:var(--stone)">單點</span></div><div style="padding:4px 12px">${se.map(({name,flv,qty})=>`<div class="order-item-row"><div class="order-item-dot"></div><div class="order-item-name">${escapeHtml(name)}${flv?`<span style="font-size:10px;color:var(--gold);margin-left:4px">[${escapeHtml(flv)}]</span>`:''}</div><div style="font-weight:900;color:var(--pine);font-size:13px">${qty}</div><div style="font-size:10px;color:var(--stone);margin-left:2px">份</div></div>`).join('')}</div></div>`;
                         return html;
                     })()}
                 </div>
                 <div class="order-actions">
-                    <button onclick="openEditOrder('${o.id}')" class="btn btn-ghost btn-sm flex-1 justify-center">✏️ 修改細項</button>
-                    <button onclick="toggleSync('${o.id}','${o.status}')" class="btn btn-ghost btn-sm flex-1 justify-center">↩ 退回確認中</button>
+                    <button onclick="openEditOrder('${escapeJsString(o.id)}')" class="btn btn-ghost btn-sm flex-1 justify-center">✏️ 修改細項</button>
+                    <button onclick="toggleSync('${escapeJsString(o.id)}','${escapeJsString(o.status)}')" class="btn btn-ghost btn-sm flex-1 justify-center">↩ 退回確認中</button>
                 </div>
             </div>
         </div>`;
@@ -5494,11 +5554,11 @@ async function renderCalendar(){
     if(noDate.length){
         bar.classList.remove('hidden');
         document.getElementById('cal-no-date-list').innerHTML=noDate.map(o=>`
-            <button onclick="openOrderCardModal('${o.id}')"
+            <button onclick="openOrderCardModal('${escapeJsString(o.id)}')"
                 class="flex items-center gap-2 bg-white border border-amber-200 hover:border-amber-400 rounded-xl px-3 py-1.5 text-xs font-bold transition"
                 style="color:var(--ink)">
-                <span>${o.customer_name}</span>
-                <span style="color:var(--stone);font-weight:500">${o.phone||'—'}</span>
+                <span>${escapeHtml(o.customer_name)}</span>
+                <span style="color:var(--stone);font-weight:500">${escapeHtml(o.phone||'—')}</span>
             </button>`).join('');
     } else { bar.classList.add('hidden'); }
 
@@ -5552,8 +5612,8 @@ async function renderCalendar(){
                     const dotBg=o.is_takeout?'rgba(245,158,11,0.15)':synced?'rgba(16,185,129,.1)':'rgba(0,77,64,.07)';
                     const dotColor=o.is_takeout?'#d97706':synced?'#059669':'var(--pine)';
                     return`<div style="font-size:9px;padding:3px 5px;border-radius:5px;background:${dotBg};color:${dotColor}">
-                        <div style="font-weight:900">${o.customer_name}${o.is_takeout?'🥡':''}</div>
-                        <div style="font-weight:500;opacity:.8">${o.phone||'—'} · ${hhmm}</div>
+                        <div style="font-weight:900">${escapeHtml(o.customer_name)}${o.is_takeout?'🥡':''}</div>
+                        <div style="font-weight:500;opacity:.8">${escapeHtml(o.phone||'—')} · ${hhmm}</div>
                     </div>`;
                 }).join('')}
                 ${orders.length>3?`<div style="font-size:9px;color:#94a3b8;font-weight:700;padding-left:4px">+${orders.length-3} 筆</div>`:''}
@@ -5624,8 +5684,8 @@ async function openOrderCardModal(orderId){
     <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden" style="max-height:90vh;display:flex;flex-direction:column">
         <div class="px-6 py-4 flex justify-between items-center flex-shrink-0" style="background:var(--pine)">
             <div>
-                <div class="font-serif font-black text-white text-lg">${o.customer_name}</div>
-                <div style="color:rgba(255,255,255,.55);font-size:12px;margin-top:2px">${o.phone||'—'} · $${o.total_price}</div>
+                <div class="font-serif font-black text-white text-lg">${escapeHtml(o.customer_name)}</div>
+                <div style="color:rgba(255,255,255,.55);font-size:12px;margin-top:2px">${escapeHtml(o.phone||'—')} · $${escapeHtml(o.total_price)}</div>
             </div>
             <button onclick="document.getElementById('single-order-modal').remove();if(curOrderView==='calendar')renderCalendar();" class="w-8 h-8 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition text-xl">✕</button>
         </div>
@@ -5634,28 +5694,28 @@ async function openOrderCardModal(orderId){
             <div class="order-section">
                 <div class="order-section-label">👤 聯絡資訊</div>
                 <div class="order-fields-grid">
-                    <div class="order-field"><label>姓名</label><input type="text" value="${o.customer_name||''}" onchange="updateOrderData('${o.id}','customer_name',this.value,this)" placeholder="姓名"></div>
-                    <div class="order-field"><label>電話</label><input type="tel" value="${o.phone||''}" onchange="updateOrderData('${o.id}','phone',this.value,this)" placeholder="電話"></div>
+                    <div class="order-field"><label>姓名</label><input type="text" value="${escapeHtml(o.customer_name||'')}" onchange="updateOrderData('${escapeJsString(o.id)}','customer_name',this.value,this)" placeholder="姓名"></div>
+                    <div class="order-field"><label>電話</label><input type="tel" value="${escapeHtml(o.phone||'')}" onchange="updateOrderData('${escapeJsString(o.id)}','phone',this.value,this)" placeholder="電話"></div>
                 </div>
             </div>
             <!-- 訂位資訊 -->
             <div class="order-section">
                 <div class="order-section-label">📅 訂位資訊</div>
                 <div class="order-fields-grid">
-                    <div class="order-field"><label>訂位日期</label><input type="date" id="som-bdate-${o.id}" value="${bTime.split('T')[0]||''}" onchange="saveBookingDateAndClose('${o.id}',this.value)"></div>
+                    <div class="order-field"><label>訂位日期</label><input type="date" id="som-bdate-${escapeHtml(o.id)}" value="${bTime.split('T')[0]||''}" onchange="saveBookingDateAndClose('${escapeJsString(o.id)}',this.value)"></div>
                     <div class="order-field"><label>訂位時間</label>
-                        <select id="som-btime-${o.id}" onchange="saveBookingTime('${o.id}',this.value)">
+                        <select id="som-btime-${escapeHtml(o.id)}" onchange="saveBookingTime('${escapeJsString(o.id)}',this.value)">
                             <option value="">-- 選擇時間 --</option>${timeOpts}
                         </select>
                     </div>
                     <div class="order-field"><label>桌號 / 外帶</label>
                 <div style="display:flex;gap:6px;align-items:center">
-                    <input type="text" value="${o.table_no||''}" onchange="updateOrderData('${o.id}','table_no',this.value,this)" placeholder="無" style="flex:1">
-                    <button data-oid="${o.id}" data-itakeout="${o.is_takeout?'1':''}" onclick="calToggleTakeout(this)" style="padding:5px 9px;border-radius:8px;border:1.5px solid ${o.is_takeout?'#f59e0b':'var(--border)'};background:${o.is_takeout?'#fff8e6':'#f8fafc'};font-size:11px;font-weight:700;color:${o.is_takeout?'#d97706':'var(--stone)'};cursor:pointer;flex-shrink:0">${o.is_takeout?'🥡':'🍽'}</button>
+                    <input type="text" value="${escapeHtml(o.table_no||'')}" onchange="updateOrderData('${escapeJsString(o.id)}','table_no',this.value,this)" placeholder="無" style="flex:1">
+                    <button data-oid="${escapeHtml(o.id)}" data-itakeout="${o.is_takeout?'1':''}" onclick="calToggleTakeout(this)" style="padding:5px 9px;border-radius:8px;border:1.5px solid ${o.is_takeout?'#f59e0b':'var(--border)'};background:${o.is_takeout?'#fff8e6':'#f8fafc'};font-size:11px;font-weight:700;color:${o.is_takeout?'#d97706':'var(--stone)'};cursor:pointer;flex-shrink:0">${o.is_takeout?'🥡':'🍽'}</button>
                 </div>
             </div>
                     <div class="order-field"><label>活動代號</label>
-                        <select onchange="updateOrderData('${o.id}','campaign_code',this.value,this)">
+                        <select onchange="updateOrderData('${escapeJsString(o.id)}','campaign_code',this.value,this)">
                             <option value="">無</option>
                             ${allCampaigns.map(c=>`<option value="${c.code_name}"${o.campaign_code===c.code_name?' selected':''}>${c.code_name}</option>`).join('')}
                         </select>
@@ -5666,9 +5726,9 @@ async function openOrderCardModal(orderId){
             <div class="order-section" style="background:#f8fafc;border-radius:12px;padding:14px">
                 <div class="order-section-label">👥 用餐人數</div>
                 <div class="pax-grid">
-                    <div class="pax-field"><label>大人</label><input type="number" min="0" value="${o.adult_count||0}" onchange="updateOrderData('${o.id}','adult_count',this.value,this)"></div>
-                    <div class="pax-field"><label>小孩</label><input type="number" min="0" value="${o.kid_count||0}" onchange="updateOrderData('${o.id}','kid_count',this.value,this)"></div>
-                    <div class="pax-field"><label>兒童</label><input type="number" min="0" value="${o.child_count||0}" onchange="updateOrderData('${o.id}','child_count',this.value,this)"></div>
+                    <div class="pax-field"><label>大人</label><input type="number" min="0" value="${escapeHtml(o.adult_count||0)}" onchange="updateOrderData('${escapeJsString(o.id)}','adult_count',this.value,this)"></div>
+                    <div class="pax-field"><label>小孩</label><input type="number" min="0" value="${escapeHtml(o.kid_count||0)}" onchange="updateOrderData('${escapeJsString(o.id)}','kid_count',this.value,this)"></div>
+                    <div class="pax-field"><label>兒童</label><input type="number" min="0" value="${escapeHtml(o.child_count||0)}" onchange="updateOrderData('${escapeJsString(o.id)}','child_count',this.value,this)"></div>
                 </div>
             </div>
             <!-- 餐點明細 -->
@@ -5685,17 +5745,17 @@ async function openOrderCardModal(orderId){
                     let html='';
                     if(sets.length){html+=sets.map(set=>{
                         const subsHtml2=set.subList.map(({name,flv,qty:sq})=>{
-                            const flvTag2=flv?'<span style="color:var(--gold);margin-left:3px;font-size:10px">['+flv+']</span>':'';
+                            const flvTag2=flv?'<span style="color:var(--gold);margin-left:3px;font-size:10px">['+escapeHtml(flv)+']</span>':'';
                             return '<div class="order-item-row">'
                                 +'<div style="width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0"></div>'
-                                +'<div class="order-item-name" style="font-size:11px">'+name+flvTag2+'</div>'
+                                +'<div class="order-item-name" style="font-size:11px">'+escapeHtml(name)+flvTag2+'</div>'
                                 +'<div style="font-weight:900;color:var(--pine);font-size:12px">'+set.qty*sq+'</div>'
                                 +'<div style="font-size:10px;color:var(--stone);margin-left:2px">份</div>'
                                 +'</div>';
                         }).join('');
                         return '<div style="border:1.5px solid rgba(184,145,80,0.3);border-radius:10px;overflow:hidden;margin-bottom:6px">'
                             +'<div style="background:rgba(184,145,80,0.08);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(184,145,80,0.2)">'
-                            +'<span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 '+set.brand+'</span>'
+                            +'<span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 '+escapeHtml(set.brand)+'</span>'
                             +'<span style="font-weight:900;font-size:13px;color:var(--gold)">'+set.qty+' 套</span>'
                             +'</div>'
                             +'<div style="padding:4px 12px">'+subsHtml2+'</div>'
@@ -5704,10 +5764,10 @@ async function openOrderCardModal(orderId){
                     const singleEntries=Object.values(singles);
                     if(singleEntries.length){
                         const singlesHtml=singleEntries.map(({name,flv,qty})=>{
-                            const flvS=flv?'<span style="font-size:10px;color:var(--gold);margin-left:4px">['+flv+']</span>':'';
+                            const flvS=flv?'<span style="font-size:10px;color:var(--gold);margin-left:4px">['+escapeHtml(flv)+']</span>':'';
                             return '<div class="order-item-row">'
                                 +'<div class="order-item-dot"></div>'
-                                +'<div class="order-item-name">'+name+flvS+'</div>'
+                                +'<div class="order-item-name">'+escapeHtml(name)+flvS+'</div>'
                                 +'<div style="font-weight:900;color:var(--pine);font-size:13px">'+qty+'</div>'
                                 +'<div style="font-size:10px;color:var(--stone);margin-left:2px">份</div>'
                                 +'</div>';
@@ -5722,13 +5782,13 @@ async function openOrderCardModal(orderId){
                 </div>
                 ${`<div style="margin-bottom:10px">
                     <div class="order-section-label">📝 顧客備註</div>
-                    <textarea id="cust-note-${o.id}" rows="2" placeholder="無備註" onblur="updateOrderData('${o.id}','note',this.value,this)" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--pine);font-weight:600">${o.note||''}</textarea>
+                    <textarea id="cust-note-${escapeHtml(o.id)}" rows="2" placeholder="無備註" onblur="updateOrderData('${escapeJsString(o.id)}','note',this.value,this)" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;font-family:'Noto Sans TC',sans-serif;resize:none;outline:none;background:#f8fafc;color:var(--pine);font-weight:600">${escapeHtml(o.note||'')}</textarea>
                 </div>`}
             </div>
         </div>
         <div class="px-5 py-4 border-t flex gap-3 flex-shrink-0">
-            <button onclick="openEditOrder('${o.id}');document.getElementById('single-order-modal').remove()" class="btn btn-ghost btn-sm flex-1 justify-center">修改細項</button>
-            <button onclick="toggleSync('${o.id}','${o.status}');document.getElementById('single-order-modal').remove();renderCalendar()" class="btn btn-sm flex-[1.5] justify-center ${o.status==='confirmed'||o.status==='synced'?'btn-ghost':'btn-primary'}">${o.status==='confirmed'||o.status==='synced'?'↩ 退回':'✓ 已確認'}</button>
+            <button onclick="openEditOrder('${escapeJsString(o.id)}');document.getElementById('single-order-modal').remove()" class="btn btn-ghost btn-sm flex-1 justify-center">修改細項</button>
+            <button onclick="toggleSync('${escapeJsString(o.id)}','${escapeJsString(o.status)}');document.getElementById('single-order-modal').remove();renderCalendar()" class="btn btn-sm flex-[1.5] justify-center ${o.status==='confirmed'||o.status==='synced'?'btn-ghost':'btn-primary'}">${o.status==='confirmed'||o.status==='synced'?'↩ 退回':'✓ 已確認'}</button>
         </div>
     </div>`;
     document.body.appendChild(overlay);
@@ -5763,21 +5823,21 @@ function renderCalDayBody(orders){
             ${sets.map(set=>`
             <div style="border:1.5px solid rgba(184,145,80,.25);border-radius:10px;overflow:hidden;margin-bottom:6px">
                 <div style="background:rgba(184,145,80,.08);padding:6px 12px;display:flex;justify-content:space-between;border-bottom:1px solid rgba(184,145,80,.15)">
-                    <span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 ${set.brand}</span>
-                    <span style="font-size:11px;font-weight:900;color:var(--gold)">${set.qty} 套</span>
+                    <span style="font-weight:900;font-size:12px;color:var(--gold)">🍱 ${escapeHtml(set.brand)}</span>
+                    <span style="font-size:11px;font-weight:900;color:var(--gold)">${escapeHtml(set.qty)} 套</span>
                 </div>
                 <div style="padding:4px 12px">
-                ${set.subList.map(({name,flv,qty:sq})=>`<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #f8fafc;font-size:11px"><span style="width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;display:block"></span><span style="flex:1;font-weight:600;color:#334155">${name}${flv?` <span style="font-size:10px;color:var(--gold)">[${flv}]</span>`:''}</span><span style="font-weight:900;color:var(--pine)">${set.qty*sq} 份</span></div>`).join('')}
+                ${set.subList.map(({name,flv,qty:sq})=>`<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #f8fafc;font-size:11px"><span style="width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;display:block"></span><span style="flex:1;font-weight:600;color:#334155">${escapeHtml(name)}${flv?` <span style="font-size:10px;color:var(--gold)">[${escapeHtml(flv)}]</span>`:''}</span><span style="font-weight:900;color:var(--pine)">${set.qty*sq} 份</span></div>`).join('')}
                 </div>
             </div>`).join('')}
             ${Object.entries(singles).length?`
             <div style="border:1.5px solid #e2e8f0;border-radius:10px;overflow:hidden">
                 <div style="background:#f8fafc;padding:5px 12px;border-bottom:1px solid #e2e8f0"><span style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.1em">單點</span></div>
                 <div style="padding:4px 12px">
-                ${Object.values(singles).map(({name,flv,qty})=>`<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #f8fafc;font-size:11px"><span style="width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;display:block"></span><span style="flex:1;font-weight:600;color:#334155">${name}${flv?` <span style="font-size:10px;color:var(--gold)">[${flv}]</span>`:''}</span><span style="font-weight:900;color:var(--pine)">${qty} 份</span></div>`).join('')}
+                ${Object.values(singles).map(({name,flv,qty})=>`<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #f8fafc;font-size:11px"><span style="width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;display:block"></span><span style="flex:1;font-weight:600;color:#334155">${escapeHtml(name)}${flv?` <span style="font-size:10px;color:var(--gold)">[${escapeHtml(flv)}]</span>`:''}</span><span style="font-weight:900;color:var(--pine)">${qty} 份</span></div>`).join('')}
                 </div>
             </div>`:''}
-            ${o.note?`<div style="margin-top:8px;padding:8px 12px;background:#f0fdf4;border-left:3px solid var(--pine);border-radius:8px;font-size:11px;font-weight:700;color:var(--pine)">📝 ${o.note}</div>`:''}`;
+            ${o.note?`<div style="margin-top:8px;padding:8px 12px;background:#f0fdf4;border-left:3px solid var(--pine);border-radius:8px;font-size:11px;font-weight:700;color:var(--pine)">📝 ${escapeHtml(o.note)}</div>`:''}`;
 
         return`<div style="background:white;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05)">
             <div onclick="const d=this.nextElementSibling;d.classList.toggle('hidden');this.querySelector('.cal-chevron').style.transform=d.classList.contains('hidden')?'':'rotate(180deg)'"
@@ -5787,16 +5847,16 @@ function renderCalDayBody(orders){
                     <div style="width:28px;height:28px;border-radius:50%;background:${synced?'rgba(16,185,129,.15)':'rgba(0,77,64,.08)'};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:${synced?'#059669':'var(--pine)'}">${idx+1}</div>
                     <div>
                         <div style="font-weight:900;font-size:13px;color:${o.is_takeout?'#d97706':synced?'#059669':'var(--ink)'}">
-                            ${o.customer_name}${o.table_no?`<span style="font-size:11px;font-weight:500;color:var(--stone)"> · 桌${o.table_no}</span>`:''}${o.is_takeout?'<span style="font-size:11px;margin-left:6px;color:#d97706;font-weight:700">🥡外帶</span>':''}
+                            ${escapeHtml(o.customer_name)}${o.table_no?`<span style="font-size:11px;font-weight:500;color:var(--stone)"> · 桌${escapeHtml(o.table_no)}</span>`:''}${o.is_takeout?'<span style="font-size:11px;margin-left:6px;color:#d97706;font-weight:700">🥡外帶</span>':''}
                             ${synced?'<span style="font-size:10px;color:#059669;margin-left:4px">✓</span>':''}
                         </div>
-                        <div style="font-size:11px;color:var(--stone);margin-top:1px">${o.phone||'—'}${pax?'　'+pax:''}</div>
+                        <div style="font-size:11px;color:var(--stone);margin-top:1px">${escapeHtml(o.phone||'—')}${pax?'　'+escapeHtml(pax):''}</div>
                     </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
                     <div style="text-align:right">
                         <div style="font-size:14px;font-weight:900;color:var(--gold)">${hhmm}</div>
-                        <div style="font-size:11px;color:var(--stone)">$${o.total_price}</div>
+                        <div style="font-size:11px;color:var(--stone)">$${escapeHtml(o.total_price)}</div>
                     </div>
                     <svg class="cal-chevron" style="width:14px;height:14px;color:#94a3b8;transition:transform .2s;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </div>
@@ -5804,10 +5864,10 @@ function renderCalDayBody(orders){
             <div class="hidden" style="border-top:1px solid #f1f5f9;padding:12px 14px">
                 ${detailHtml}
                 <div style="display:flex;gap:8px;margin-top:12px">
-                    <button data-oid="${o.id}" data-itakeout="${o.is_takeout?'1':''}" onclick="calToggleTakeout(this)" style="padding:5px 9px;border-radius:8px;border:1.5px solid ${o.is_takeout?'#f59e0b':'var(--border)'};background:${o.is_takeout?'#fff8e6':'#f8fafc'};font-size:11px;font-weight:700;color:${o.is_takeout?'#d97706':'var(--stone)'};cursor:pointer;display:flex;align-items:center;gap:3px;flex-shrink:0">${o.is_takeout?'🥡 外帶':'🍽 內用'}</button>
-                    <button onclick="document.getElementById('cal-day-modal').classList.add('hidden');openEditOrder('${o.id}')" class="btn btn-ghost btn-sm" style="flex:1;justify-content:center">修改</button>
-                    <button onclick="toggleSync('${o.id}','${o.status}');document.getElementById('cal-day-modal').classList.add('hidden');renderCalendar()" class="btn btn-sm ${o.status==='confirmed'||o.status==='synced'?'btn-ghost':'btn-primary'}" style="flex:1.5;justify-content:center">${o.status==='confirmed'||o.status==='synced'?'↩ 退回':'✓ 已確認'}</button>
-                    <button onclick="confirm2({icon:'🗑',title:'刪除訂單',msg:'確定永久刪除此筆訂單？此操作無法復原。',okText:'刪除',danger:true}).then(ok=>{if(ok){applyStoreScope(_s.from('orders').delete()).eq('id','${o.id}').then(()=>{document.getElementById('cal-day-modal').classList.add('hidden');renderCalendar();toast('訂單已刪除');});}})" class="btn btn-danger btn-sm px-3">🗑</button>
+                    <button data-oid="${escapeHtml(o.id)}" data-itakeout="${o.is_takeout?'1':''}" onclick="calToggleTakeout(this)" style="padding:5px 9px;border-radius:8px;border:1.5px solid ${o.is_takeout?'#f59e0b':'var(--border)'};background:${o.is_takeout?'#fff8e6':'#f8fafc'};font-size:11px;font-weight:700;color:${o.is_takeout?'#d97706':'var(--stone)'};cursor:pointer;display:flex;align-items:center;gap:3px;flex-shrink:0">${o.is_takeout?'🥡 外帶':'🍽 內用'}</button>
+                    <button onclick="document.getElementById('cal-day-modal').classList.add('hidden');openEditOrder('${escapeJsString(o.id)}')" class="btn btn-ghost btn-sm" style="flex:1;justify-content:center">修改</button>
+                    <button onclick="toggleSync('${escapeJsString(o.id)}','${escapeJsString(o.status)}');document.getElementById('cal-day-modal').classList.add('hidden');renderCalendar()" class="btn btn-sm ${o.status==='confirmed'||o.status==='synced'?'btn-ghost':'btn-primary'}" style="flex:1.5;justify-content:center">${o.status==='confirmed'||o.status==='synced'?'↩ 退回':'✓ 已確認'}</button>
+                    <button onclick="confirm2({icon:'🗑',title:'刪除訂單',msg:'確定永久刪除此筆訂單？此操作無法復原。',okText:'刪除',danger:true}).then(ok=>{if(ok){applyStoreScope(_s.from('orders').delete()).eq('id','${escapeJsString(o.id)}').then(()=>{document.getElementById('cal-day-modal').classList.add('hidden');renderCalendar();toast('訂單已刪除');});}})" class="btn btn-danger btn-sm px-3">🗑</button>
                 </div>
             </div>
         </div>`;
@@ -5944,6 +6004,7 @@ function mobileEditView(view){
 }
 function mobileSortControls(container,selector,kind){
     const rows=[...container.querySelectorAll(selector)];
+    if(kind==='categories'&&categoryFiltersActive()){rows.forEach(row=>{const mount=row.cells[0];mount?.replaceChildren();mount?.classList.remove('mobile-sort-controls');});return;}
     rows.forEach((row,index)=>{
         row.draggable=false;
         const mount=kind==='menu'?row.firstElementChild:row.cells[0];
@@ -5968,7 +6029,7 @@ function mobileSortControls(container,selector,kind){
 const mobileDesktopLoadMenu=loadMenu;
 loadMenu=async function(){await mobileDesktopLoadMenu();mobileSortControls(document.getElementById('menu-grid'),':scope>[data-id]','menu');};
 const mobileDesktopLoadCats=loadCats;
-loadCats=async function(){await mobileDesktopLoadCats();mobileSortControls(document.getElementById('cat-list-table'),':scope>tr','categories');};
+loadCats=async function(){await mobileDesktopLoadCats();mobileSortControls(document.getElementById('cat-list-table'),':scope>tr.cat-drag-row','categories');};
 const desktopSwitchTab=switchTab;
 switchTab=async function(tab,options={}){
     mobileSetDrawer(false);mobileUpdateShell(tab);
@@ -6097,25 +6158,33 @@ _s.channel('orders-realtime')
     })
     .subscribe();
 
+let ordersKpiVersion=0;
 async function updateOrdersKpi(){
+    const version=++ordersKpiVersion;
     const twNow=new Date(Date.now()+8*60*60*1000);
     const twToday=twNow.toISOString().split('T')[0];
-    // 今日訂位筆數（booking_date 在今天台灣時間）
-    const {count:todayCount} = await applyStoreScope(_s.from('orders'))
-        .select('*',{count:'exact',head:true})
+    const twTomorrow=new Date(twNow);twTomorrow.setUTCDate(twTomorrow.getUTCDate()+1);
+    const nextDay=twTomorrow.toISOString().split('T')[0];
+    const todayEl=document.getElementById('kpi-today-bookings'),pendingEl=document.getElementById('kpi-pending-orders'),timeEl=document.getElementById('kpi-update-time');
+    for(const el of [todayEl,pendingEl])if(el){el.textContent='…';el.title='正在讀取門市統計';}
+    const scope={store:currentStoreId,role:currentRole,override:adminStoreOverride};
+    // Establish SELECT before applying store filters; table builders do not have eq().
+    const todayQuery=applyStoreScope(_s.from('orders').select('id',{count:'exact',head:true}))
         .gte('booking_date',`${twToday}T00:00:00+08:00`)
-        .lte('booking_date',`${twToday}T23:59:59+08:00`);
-    // 尚未處理（與主列表一致：confirming/pending 且今天以後或無日期）
-    const {count:pendingCount} = await applyStoreScope(_s.from('orders'))
-        .select('*',{count:'exact',head:true})
-        .in('status',['confirming','pending'])
+        .lt('booking_date',`${nextDay}T00:00:00+08:00`);
+    const pendingQuery=applyStoreScope(_s.from('orders').select('id',{count:'exact',head:true}))
+        .or('status.in.(confirming,pending),status.is.null')
         .or(`booking_date.gte.${twToday}T00:00:00+08:00,booking_date.is.null`);
-    const todayEl=document.getElementById('kpi-today-bookings');
-    const pendingEl=document.getElementById('kpi-pending-orders');
-    if(todayEl) todayEl.textContent=todayCount??0;
-    if(pendingEl) pendingEl.textContent=pendingCount??0;
-    const timeEl=document.getElementById('kpi-update-time');
-    if(timeEl) timeEl.textContent='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+    try{
+        const [today,pending]=await Promise.all([todayQuery,pendingQuery]);
+        if(version!==ordersKpiVersion||scope.store!==currentStoreId||scope.role!==currentRole||scope.override!==adminStoreOverride)return;
+        for(const [el,result]of [[todayEl,today],[pendingEl,pending]])if(el){const valid=!result.error&&Number.isFinite(result.count);el.textContent=valid?String(result.count):'—';el.title=valid?'目前門市統計':'統計讀取失敗，請重新整理';}
+        if(timeEl)timeEl.textContent=today.error||pending.error||!Number.isFinite(today.count)||!Number.isFinite(pending.count)?'統計暫時無法載入':'更新 '+new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'}).format(new Date());
+    }catch{
+        if(version!==ordersKpiVersion)return;
+        for(const el of [todayEl,pendingEl])if(el){el.textContent='—';el.title='統計讀取失敗';}
+        if(timeEl)timeEl.textContent='統計暫時無法載入';
+    }
 }
 </script>
 

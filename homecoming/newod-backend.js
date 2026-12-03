@@ -1,6 +1,6 @@
 /* Same-origin skin: original pages own authentication, role checks and every action. */
 (()=>{
-  const frame=document.getElementById('backend'),skin=new URL('homecoming/newod-backend.css?v=3',location.href).href;
+  const frame=document.getElementById('backend'),skin=new URL('homecoming/newod-backend.css?v=8',location.href).href;
   const logo=new URL('homecoming/assets/logo.svg',location.href).href;
   function decorate(target){
     let doc;try{doc=target.contentDocument;if(!doc?.body)return;}catch{return;}
