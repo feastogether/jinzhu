@@ -35,6 +35,7 @@
     $$('#set-group-container .group-block').forEach(b=>{put(b.querySelector('.set-group-name'),L.translate(b.dataset.name,curLang));if(b.dataset.type==='choose'&&Number(b.dataset.limit)===0)put(b.querySelector('.set-group-limit'),t('atLeast'));});
     $$('.flavor-group-label').forEach(el=>{if(!el.dataset.source)el.dataset.source=el.textContent;put(el,L.translate(el.dataset.source,curLang));});
     $$('.preview-del-btn').forEach(b=>b.setAttribute('aria-label',t('remove')));
+    $$('.qty-btn,[id^="qty-ctrl-"] button').forEach(b=>b.setAttribute('aria-label',b.textContent.trim()==='+'?({zh:'增加數量',en:'Increase quantity',ja:'数量を増やす',ko:'수량 늘리기'}[curLang]):({zh:'減少數量',en:'Decrease quantity',ja:'数量を減らす',ko:'수량 줄이기'}[curLang])));
     $$('#preview-list .preview-item-name').forEach((el,index)=>put(el,L.phrase(cart[index]?.nameCN||cart[index]?.name||'',curLang)));
   }
   function summary(target,includeItems=false){
@@ -56,14 +57,18 @@
     if(active&&!lock){lock={x:scrollX,y:scrollY,styles:{}};for(const key of ['position','top','left','right','width','overflow'])lock.styles[key]=document.body.style[key];Object.assign(document.body.style,{position:'fixed',top:-lock.y+'px',left:'0',right:'0',width:'100%',overflow:'hidden'});}
     else if(active&&lock)document.body.style.overflow='hidden';else if(!active&&lock){const saved=lock;lock=null;Object.assign(document.body.style,saved.styles);window.scrollTo({left:saved.x,top:$('#step-3.visible')?0:saved.y,behavior:'instant'});}
   }
+  const oldSubmit=doFinalSubmit;doFinalSubmit=async function(...args){await oldSubmit(...args);if($('#step-3.visible')){syncLock();window.scrollTo({top:0,left:0,behavior:'instant'});}};
   function refresh(){
+    document.title=t('queryBrand');
     put($('.newod-store-label'),t('storeLabel'));$('#menu-btn').setAttribute('aria-label',t('menuLabel'));
     put($('.menu-footer'),t('queryBrand'));
     $$('#store-dropdown option').forEach(o=>{const store=storesCache.find(s=>String(s.id)===o.value);if(!o.value)put(o,t('storePrompt'));else if(store)put(o,storeLabel(store));});
     const store=storesCache.find(s=>s.id===selectedStoreId);put($('.entry-sub'),store?[EVENT_CODE||t('s1Sub'),storeLabel(store)].join(' · '):t('s1Sub'));put($('#newod-visit'),[storeLabel(store),orderMode==='takeout'?pickupDate:bookingDate,orderMode==='takeout'?t('takeaway')+' '+pickupTime:t('dine')].filter(Boolean).join(' · '));
     $$('.menu-card:not([data-newod-ready])').forEach(card=>{card.dataset.newodReady='true';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',(card.querySelector('.menu-card-name')?.textContent||'')+' · '+t('viewDish'));const cta=card.querySelector('.menu-card-cta');if(cta){cta.textContent='+';cta.setAttribute('aria-hidden','true');}card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});});
     const track=$('#menu-swipe-track'),panels=[...track.children],active=panels[curCatIndex];if(active&&$('#step-2').classList.contains('visible')){panels.forEach((p,i)=>{p.inert=i!==curCatIndex;});const height=Math.ceil(active.getBoundingClientRect().height)+'px';if(track.style.height!==height)track.style.height=height;}
-    put(track.querySelector('[role="status"]'),t('loading'));dateLabels();details();summary($('.newod-preview-summary'));if($('#step-3.visible'))updateConfirmStoreInfo();syncLock();
+    put(track.querySelector('[role="status"]'),t('loading'));
+    if(!allCats.length&&!track.querySelector('[role="status"]')){const retry=track.querySelector('.menu-section button');if(retry){put(retry,t('retry'));const text=retry.previousSibling;if(text?.nodeType===Node.TEXT_NODE&&text.textContent!==t('menuError'))text.textContent=t('menuError');}else put(track.querySelector('.menu-section>div'),t(EVENT_CODE?'eventEmpty':'emptyMenu'));}
+    dateLabels();details();summary($('.newod-preview-summary'));if($('#step-3.visible'))updateConfirmStoreInfo();syncLock();
     $$('a[data-i18n="s3query"],.menu-nav-item').forEach(a=>{const href='NEWOD-query.html'+($('#step-3.visible')&&guest.phone?'?phone='+encodeURIComponent(guest.phone):'');if(a.getAttribute('href')!==href)a.setAttribute('href',href);});
     if(!upsellSettings?.['title'+(curLang==='zh'?'':'_'+curLang)])put($('#upsell-modal-title'),t('upsell'));
   }

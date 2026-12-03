@@ -39,6 +39,9 @@ window.JZ_NEWOD_LANGUAGES=(()=>{
   for(const [word,n] of Object.entries({一:1,二:2,三:3,四:4,五:5,六:6,八:8,十:10}))dictionary.set('選'+word,['choose '+n,n+'品選択',n+'개 선택']);
   const branches=[['台中文心店','Taichung Wenxin','台中文心店','타이중 원신점'],['京站店','Qsquare','京站店','징잔점'],['微風南山店','Breeze Nanshan','微風南山店','브리즈 난산점'],['永和店','Yonghe','永和店','융허점'],['小碧潭店','Xiaobitan','小碧潭店','샤오비탄점'],['中茂店','Zhongmao','中茂店','중마오점'],['竹北店','Zhubei','竹北店','주베이점'],['LaLaport台中店','LaLaport Taichung','LaLaport台中店','라라포트 타이중점'],['小北門店','Xiaobeimen','小北門店','샤오베이먼점'],['義享店','E SKY','義享店','이샹점']];
   branches.forEach(([source,...langs])=>dictionary.set(source,langs));
+  dictionary.set('請至少選一項',['Please choose at least one','1品以上お選びください','한 가지 이상 선택해 주세요']);
+  const errors={zh:'菜單暫時無法載入，請重新整理或稍後再試。',en:'The menu could not be loaded. Please try again.',ja:'メニューを読み込めません。もう一度お試しください。',ko:'메뉴를 불러오지 못했습니다. 다시 시도해 주세요.'};
+  for(const lang of ['zh','en','ja','ko'])ui[lang].menuError=errors[lang];
   function translate(text,lang){
     if(lang==='zh'||!text)return text||'';
     const value=String(text).trim(),i=index[lang]??0,exact=dictionary.get(value);if(exact)return exact[i];
