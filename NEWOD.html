@@ -300,8 +300,7 @@
             .spring-theme .kv-gold-line{margin:12px auto;}
         }
     </style>
-<link rel="stylesheet" href="homecoming/newod.css">
-<script defer src="homecoming/lucide.min.js"></script>
+<link rel="stylesheet" href="homecoming/newod.css?v=3">
 </head>
 <body class="newod-page">
 
@@ -359,7 +358,7 @@
 
 
 <section id="step-1">
-<div class="newod-welcome"><span class="newod-eyebrow">JIN-ZHU · A TASTE OF HOME</span><h1>回家了，<br>一起好好吃飯。</h1><p>一桌熟悉的菜，一群想念的人。<br>今天，把喜歡的家常味先準備好。</p></div><div class="newod-entry">
+<div class="newod-welcome"><h1><span data-i18n="welcomeA">回家了，</span><br><span data-i18n="welcomeB">一起好好吃飯。</span></h1><p><span data-i18n="leadA">一桌熟悉的菜，一群想念的人。</span><br><span data-i18n="leadB">今天，把喜歡的家常味先準備好。</span></p></div><div class="newod-entry">
     <!-- Step 1a：選擇內用/外帶（整合選餐廳） -->
     <div class="entry-card" id="mode-card">
         <h2 class="entry-title" data-i18n="s1Title">線上預點餐</h2>
@@ -417,7 +416,7 @@
 </div></section>
 </div>
 <section id="step-2">
-<div class="newod-menu-intro"><div><span class="newod-eyebrow">SOMETHING GOOD IS ON THE TABLE</span><h1>今天想吃，哪一道家常？</h1><p id="newod-visit"></p></div><span class="newod-seal" aria-hidden="true">家<br>常</span></div>
+<div class="newod-menu-intro"><div><h1 data-i18n="headline">今天想吃，哪一道家常？</h1><p id="newod-visit"></p></div><span class="newod-seal" aria-hidden="true" data-i18n="seal">家常</span></div>
     <div class="cat-nav-wrap">
         <div class="cat-nav" id="cat-nav"></div>
     </div>
@@ -431,7 +430,7 @@
     <div class="confirm-card">
         <div class="confirm-icon">🥢</div>
         <h2 class="confirm-title" data-i18n="s3Title">已收到您的預點</h2>
-        <div class="confirm-divider"></div>
+        <div class="confirm-divider"></div><div class="newod-confirm-summary"></div>
         <p class="confirm-text" data-i18n="s3t1">真心款待，誠摯準備。</p>
         <p class="confirm-text" data-i18n="s3t2" style="margin-top:8px">如需更改菜色，請致電或透過 LINE 與我們聯繫：</p>
         <a href="tel:0437027538" class="confirm-phone">04-3702-7538</a>
@@ -478,7 +477,7 @@
         <div class="preview-header">
             <div class="preview-title" data-i18n="previewTitle">預點餐明細</div>
         </div>
-        <div class="preview-list" id="preview-list"></div>
+        <div class="newod-preview-summary"></div><div class="preview-list" id="preview-list"></div>
         <div class="preview-footer">
             <textarea id="order-note" class="note-textarea" data-i18n-ph="notePh"></textarea>
             <div class="total-row">
@@ -513,7 +512,7 @@
 
 <div id="announce-popup">
     <div class="announce-card">
-        <div class="announce-header" style="flex-shrink:0">
+        <div class="newod-board-heading"><span data-i18n="boardSub">真珠・家常佈告欄</span><strong data-i18n="board">家裡的叮嚀</strong></div><div class="announce-header" style="flex-shrink:0">
             <div class="announce-icon">📢</div>
             <div class="announce-title" id="popup-title"></div>
         </div>
@@ -2053,6 +2052,6 @@ function closeAnnouncePopup(){
     setTimeout(()=>{ if(!stopped) doNudge(); }, 2800);
 })();
 </script>
-<script src="homecoming/newod.js"></script>
+<script src="homecoming/newod-languages.js?v=3"></script><script src="homecoming/newod.js?v=3"></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真珠・這一餐的安排</title><link rel="icon" href="homecoming/assets/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="homecoming/newod.css?v=3"><link rel="stylesheet" href="homecoming/newod-query.css?v=3">
+</head>
+<body class="newod-page nq-page">
+<header class="nq-nav"><a href="NEWOD.html" aria-label="真珠"><img src="homecoming/assets/logo.svg" alt="真珠 JIN-ZHU" width="112" height="44"></a><select id="query-language" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
+<main>
+<section class="nq-search"><div class="nq-search-inner"><h1 data-copy="queryTitle"></h1><p class="nq-lead" data-copy="queryLead"></p><form id="query-form"><label for="keyword" data-copy="queryLabel"></label><div class="nq-search-row"><input id="keyword" autocomplete="tel" type="search" required><button id="query-submit" type="submit" data-copy="queryButton"></button></div><p class="nq-hint" data-copy="queryHint"></p></form></div></section>
+<section class="nq-results"><h2 id="query-count" data-copy="queryResults"></h2><div id="result" aria-live="polite" aria-busy="false"></div><a class="nq-back" href="NEWOD.html" data-copy="queryBack"></a></section>
+</main><footer class="nq-footer" data-copy="queryBrand"></footer>
+<script src="homecoming/newod-languages.js?v=3"></script><script src="homecoming/newod-query.js?v=3"></script>
+</body></html>
