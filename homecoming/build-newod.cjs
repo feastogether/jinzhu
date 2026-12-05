@@ -6,7 +6,7 @@ const original=fs.readFileSync(path.join(root,source),'utf8').replace(/\r\n/g,'\
 let html=original;
 function replace(from,to){if(!html.includes(from))throw Error('ORDER structure changed: '+from.slice(0,65));html=html.replace(from,to);}
 replace(source==='event.html'?'<title>真珠活動預點</title>':'<title>真珠 台灣佳味</title>','<title>真珠・回家吃飯</title>');
-replace('</head>','<link rel="stylesheet" href="homecoming/newod.css?v=8">\n</head>');
+replace('</head>','<link rel="stylesheet" href="homecoming/newod.css?v=9">\n</head>');
 replace('<body>','<body class="newod-page">');
 replace('<a href="index.html"><img id="main-logo"','<a href="'+output+'"><img id="main-logo"');
 replace('<main>','');
@@ -20,9 +20,9 @@ replace('<div class="preview-list" id="preview-list"></div>','<div class="newod-
 replace('<div class="confirm-divider"></div>','<div class="confirm-divider"></div><div class="newod-confirm-summary"></div>');
 if(source==='event.html'){
   replace('<body class="newod-page">','<body class="newod-page neweven-page">');
-  replace('<div class="newod-welcome">','<div class="newod-festival" aria-hidden="true"><span>真</span><b>團圓迎春</b><span>珠</span></div><div class="newod-welcome">');
+  replace('</a></div>\n    <button class="menu-btn"','</a><span class="newod-campaign-title" hidden></span></div>\n    <button class="menu-btn"');
 }
-replace('</body>','<script src="homecoming/newod-languages.js?v=3"></script><script src="homecoming/newod.js?v=7"></script>\n</body>');
+replace('</body>','<script src="homecoming/newod-languages.js?v=3"></script><script src="homecoming/newod.js?v=8"></script>\n</body>');
 // All original inline scripts are deliberately retained byte-for-byte.
 const scripts=s=>[...s.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(Boolean);
 if(JSON.stringify(scripts(html))!==JSON.stringify(scripts(original)))throw Error('Original scripts changed');
