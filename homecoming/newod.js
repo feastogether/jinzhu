@@ -47,6 +47,31 @@
   const oldInfo=updateConfirmStoreInfo;updateConfirmStoreInfo=function(){oldInfo();const store=storesCache.find(s=>s.id===selectedStoreId);put($('.confirm-title'),[storeLabel(store),t('received')].filter(Boolean).join(' · '));summary($('.newod-confirm-summary'),true);};
   const oldPreview=openPreview;openPreview=function(){oldPreview();summary($('.newod-preview-summary'));details();syncLock();};
   const oldShowDate=showDateCard;showDateCard=function(){oldShowDate();dateLabels();};const oldSlots=updateSlotsForDate;updateSlotsForDate=function(value){oldSlots(value);dateLabels();};
+  function proceedToName(){
+    if($('#date-card').style.display==='none')return;
+    const select=$(orderMode==='takeout'?'#pickup-date-sel':'#booking-date-sel');
+    if(!select?.value)return;
+    if(orderMode==='takeout'&&(!pickupTime||!getSlotsForDate(select.value).includes(pickupTime)))return;
+    confirmDateProceed();dateLabels();
+    $('#custName').scrollIntoView({block:'center',behavior:'instant'});
+    // Do not summon the mobile keyboard or zoom the page before the guest taps.
+  }
+  $('#date-card-inner').addEventListener('change',event=>{
+    if(event.target.id==='booking-date-sel')proceedToName();
+  });
+  const oldTimeSlot=selectTimeSlot;selectTimeSlot=function(button,time){oldTimeSlot(button,time);proceedToName();};
+  const isEventPage=document.body.classList.contains('neweven-page');
+  if(isEventPage&&EVENT_CODE){
+    const home=new URL('neweven.html',location.href);home.searchParams.set('code',EVENT_CODE);
+    $('#main-logo').closest('a').href=home.href;
+  }
+  function festivalTheme(){
+    if(!isEventPage)return;
+    const enabled=Boolean(EVENT_CODE)&&(EVENT_CODE==='2027春節'||eventSettings?.event_theme==='spring');
+    document.body.classList.toggle('newod-spring',enabled);
+    const heading=$('.newod-festival b');
+    put(heading,{zh:'團圓迎春',en:'A Reunion for the New Year',ja:'新年、家族の食卓',ko:'새해, 함께하는 식탁'}[curLang]);
+  }
   goToSlide=function(index){
     if(!allCats.length)return;index=Math.max(0,Math.min(Math.trunc(index)||0,allCats.length-1));curCatIndex=index;$('#menu-swipe-track').style.transform=`translateX(-${index*100}%)`;
     $$('.cat-btn').forEach((b,i)=>{b.classList.toggle('active',i===index);if(i===index)b.scrollIntoView({behavior:'instant',block:'nearest',inline:'center'});});refresh();window.scrollTo({top:Math.max(0,scrollY+$('.newod-menu-intro').getBoundingClientRect().bottom-$('.navbar').getBoundingClientRect().height),behavior:'instant'});
@@ -64,11 +89,12 @@
   }
   const oldSubmit=doFinalSubmit;doFinalSubmit=async function(...args){await oldSubmit(...args);if($('#step-3.visible')){syncLock();window.scrollTo({top:0,left:0,behavior:'instant'});}};
   function refresh(){
+    festivalTheme();
     document.title=t('queryBrand');
     put($('.newod-store-label'),t('storeLabel'));$('#menu-btn').setAttribute('aria-label',t('menuLabel'));
     put($('.menu-footer'),t('queryBrand'));
     $$('#store-dropdown option').forEach(o=>{const store=storesCache.find(s=>String(s.id)===o.value);if(!o.value)put(o,t('storePrompt'));else if(store)put(o,storeLabel(store));});
-    const store=storesCache.find(s=>s.id===selectedStoreId);put($('.entry-sub'),store?[EVENT_CODE||t('s1Sub'),storeLabel(store)].join(' · '):t('s1Sub'));put($('#newod-visit'),[storeLabel(store),orderMode==='takeout'?pickupDate:bookingDate,orderMode==='takeout'?t('takeaway')+' '+pickupTime:t('dine')].filter(Boolean).join(' · '));
+    const store=storesCache.find(s=>s.id===selectedStoreId);put($('.entry-sub'),store?[EVENT_CODE||t('s1Sub'),storeLabel(store)].join(' · '):(EVENT_CODE||t('s1Sub')));put($('#newod-visit'),[storeLabel(store),orderMode==='takeout'?pickupDate:bookingDate,orderMode==='takeout'?t('takeaway')+' '+pickupTime:t('dine')].filter(Boolean).join(' · '));
     $$('.menu-card:not([data-newod-ready])').forEach(card=>{card.dataset.newodReady='true';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',(card.querySelector('.menu-card-name')?.textContent||'')+' · '+t('viewDish'));const cta=card.querySelector('.menu-card-cta');if(cta){cta.textContent='+';cta.setAttribute('aria-hidden','true');}card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});});
     const track=$('#menu-swipe-track'),panels=[...track.children],active=panels[curCatIndex];if(active&&$('#step-2').classList.contains('visible')){panels.forEach((p,i)=>{p.inert=i!==curCatIndex;});const height=Math.ceil(active.getBoundingClientRect().height)+'px';if(track.style.height!==height)track.style.height=height;}
     put(track.querySelector('[role="status"]'),t('loading'));
