@@ -36,7 +36,6 @@
     $$('.flavor-group-label').forEach(el=>{if(!el.dataset.source)el.dataset.source=el.textContent;put(el,L.translate(el.dataset.source,curLang));});
     $$('.preview-del-btn').forEach(b=>b.setAttribute('aria-label',t('remove')));
     $$('.qty-btn,[id^="qty-ctrl-"] button').forEach(b=>b.setAttribute('aria-label',b.textContent.trim()==='+'?({zh:'增加數量',en:'Increase quantity',ja:'数量を増やす',ko:'수량 늘리기'}[curLang]):({zh:'減少數量',en:'Decrease quantity',ja:'数量を減らす',ko:'수량 줄이기'}[curLang])));
-    $$('#preview-list .preview-item-name').forEach((el,index)=>put(el,L.phrase(cart[index]?.nameCN||cart[index]?.name||'',curLang)));
   }
   function summary(target,includeItems=false){
     if(!target)return;const store=storesCache.find(s=>s.id===selectedStoreId),date=orderMode==='takeout'?pickupDate:bookingDate;
@@ -62,7 +61,7 @@
   const oldTimeSlot=selectTimeSlot;selectTimeSlot=function(button,time){oldTimeSlot(button,time);proceedToName();};
   const isEventPage=document.body.classList.contains('neweven-page');
   if(isEventPage&&EVENT_CODE){
-    const home=new URL('neweven.html',location.href);home.searchParams.set('code',EVENT_CODE);
+    const home=new URL(/(?:^|\/)event\.html$/i.test(location.pathname)?'event.html':'neweven.html',location.href);home.searchParams.set('code',EVENT_CODE);
     $('#main-logo').closest('a').href=home.href;
   }
   function syncCampaignTitle(){
